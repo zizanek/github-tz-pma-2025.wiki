@@ -55,6 +55,18 @@ Nahrazuje starší `RelativeLayout` a často i kombinace vícenásobného použi
 app:layout_constraintTop_toTopOf="parent"
  ```
 
+**Zarovnání na jiný prvek**
+```
+app:layout_constraintLeft_toRightOf="@id/buttonOk"
+ ```
+
+## Další pojmy související s CL
+- **Bias** – posunutí mezi dvěma constrainty  
+  (0.0 = vlevo, 1.0 = vpravo).  
+
+- **Chains** – řetězení více prvků do řady (nahrazuje LinearLayout).  
+
+- **Guideline** – neviditelná čára, na kterou se dá navázat více prvků.  
 
 ## Kdy se CL používá
 
