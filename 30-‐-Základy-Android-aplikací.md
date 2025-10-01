@@ -1,0 +1,1 @@
+30 - Základy Android aplikací
