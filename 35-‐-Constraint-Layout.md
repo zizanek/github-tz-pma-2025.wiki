@@ -49,13 +49,20 @@ Nahrazuje starší `RelativeLayout` a často i kombinace vícenásobného použi
 </androidx.constraintlayout.widget.ConstraintLayout>
  ```
 
+## Typické možnosti
+**Zarovnání na rodiče**
+```
+app:layout_constraintTop_toTopOf="parent"
+ ```
+
+
 ## Kdy se CL používá
 
 - Pro složitější obrazovky s více prvky.  
 - Pokud by jinak vzniklo mnoho zanořených LinearLayoutů.  
 - Je doporučený jako výchozí layout v moderních aplikacích.  
 
-### CL - shrnutí
+## CL - shrnutí
 
 - ConstraintLayout je univerzální a výkonný.  
 - Pro jednoduché UI se rychleji pracuje s LinearLayout.  
