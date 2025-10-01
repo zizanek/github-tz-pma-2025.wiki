@@ -41,3 +41,29 @@ Hlavní metody jsou:
 - `onDestroy()` – aktivita se ukončuje, uvolňují se zdroje.  
 - `onRestart()` – aktivita se znovu spouští po `onStop()`.
 
+---
+
+# Intent v Androidu
+
+**Intent** je objekt, který slouží ke komunikaci mezi komponentami v Androidu.  
+Pomocí intentů se spouštějí **Activity**, **Service** nebo se posílají data jiným aplikacím.
+
+## Typy Intentů
+
+- **Explicitní Intent**  
+  - Přesně určuje, **která komponenta** se má spustit.  
+  - Nejčastěji pro přechod mezi aktivitami v rámci jedné aplikace.  
+
+- **Implicitní Intent**  
+  - Neurčuje konkrétní komponentu, ale **akci** (např. otevření webu, vyfocení fotky).  
+  - Android vybere vhodnou aplikaci, která umí akci obsloužit.  
+
+## Ukázky kódu (Kotlin)
+
+### Explicitní Intent (spuštění nové aktivity)
+```kotlin
+val intent = Intent(this, SecondActivity::class.java)
+intent.putExtra("username", "Ondra") // předání dat
+startActivity(intent)
+```
+
