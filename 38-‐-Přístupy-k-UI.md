@@ -11,7 +11,7 @@ Existují dva přístupy:
 
 - Tradiční způsob, používaný od prvních verzí Androidu.  
 - Vyhledává prvek podle jeho ID v layoutu.  
-- Náchylný k chybám (např. špatný casting).
+- Náchylný k chybám (např. špatný casting - převod objektu z jednoho typu na jiný).
 
 #### Příklad (Kotlin)
 ```kotlin
@@ -19,7 +19,21 @@ val button: Button = findViewById(R.id.buttonOk)
 button.setOnClickListener {
     Toast.makeText(this, "Kliknuto", Toast.LENGTH_SHORT).show()
 }
+```
+
 
 ### ViewBinding
+- Moderní náhrada za findViewById.
+- Generuje automatickou třídu pro každý XML layout.
+- Bezpečnější: nevyžaduje casting, ID se kontrolují už při kompilaci.
+- Aktivuje se v build.gradle:
+
+```gradle
+android {
+    buildFeatures {
+        viewBinding = true
+    }
+}
+```
 
  
