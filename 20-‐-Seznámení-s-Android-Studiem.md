@@ -3,7 +3,7 @@
 ## Základní pojmy
 
 ### Gradle
-**Gradle** je build systém, který řídí proces překladu, sestavení a balení aplikace do APK/AAB. Bez Gradlu Android Studio nesestaví aplikaci.
+_Stručně:_ **Gradle** je build systém, který řídí proces překladu, sestavení a balení aplikace do APK/AAB. Bez Gradlu Android Studio nesestaví aplikaci.
 
 - Gradle je nástroj pro automatizaci sestavení (build) projektů, který se v Android vývoji používá k sestavování aplikací. Umožňuje spravovat závislosti (knihovny, které aplikace používá), kompilovat kód, vytvářet APK balíčky, testovat aplikaci a spouštět různé úlohy (tasky), jako je například spuštění testů nebo optimalizace. 
 - V Android Studiu je `Gradle` klíčový pro správu projektu – umožňuje nastavit verzi SDK, definovat závislosti, rozlišit mezi vývojovými a produkčními buildy a zjednodušuje celý proces vývoje tím, že automatizuje mnohé úkoly, které by jinak musely být prováděny ručně.
