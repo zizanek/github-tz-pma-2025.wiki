@@ -9,4 +9,10 @@ Nahrazuje starší `RelativeLayout` a často i kombinace vícenásobného použi
 
 - Každý prvek má **constrainty** – vazby na jiný prvek nebo na rodiče.  
 - Constrainty určují **pozici** a **velikost** prvku.  
-- CL je **výkonnější** než hluboké vnořování LinearLayoutů.  
+- CL je **výkonnější** než hluboké vnořování LinearLayoutů.
+
+## Vizuální editor vs. XML
+
+- **Vizuální editor (Design mode v Android Studiu)** – jednodušší práce, přetahování prvků myší, editor vytvoří constrainty automaticky.  
+- **XML kód** – méně přehledný u složitých rozvržení, ale dává plnou kontrolu.  
+- V praxi se často kombinuje: návrh ve vizuálním editoru + drobné úpravy v XML.  
