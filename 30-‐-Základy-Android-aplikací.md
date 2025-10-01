@@ -15,6 +15,13 @@ Každý layout je kontejner – dědí ze třídy `ViewGroup`, která může obs
 - [**ScrollView**]() – speciální kontejner umožňující **posouvání obsahu**. 
 - [**RecyclerView**]() – moderní kontejner pro efektivní práci se seznamy a velkým množstvím dat.
 
+## Doporučení pro praxi
+
+- Pro moderní aplikace se používá zejména **ConstraintLayout** (je nejvýkonnější a univerzální).  
+- Kombinace layoutů je možná, ale čím méně vnoření, tím lepší výkon.  
+- Pro seznamy prvků se používá **RecyclerView** místo dlouhého ScrollView. 
+
+---
 
 # Activity a jejich životní cyklus
 
@@ -34,8 +41,3 @@ Hlavní metody jsou:
 - `onDestroy()` – aktivita se ukončuje, uvolňují se zdroje.  
 - `onRestart()` – aktivita se znovu spouští po `onStop()`.
 
-## Doporučení pro praxi
-
-- Pro moderní aplikace se používá zejména **ConstraintLayout** (je nejvýkonnější a univerzální).  
-- Kombinace layoutů je možná, ale čím méně vnoření, tím lepší výkon.  
-- Pro seznamy prvků se používá **RecyclerView** místo dlouhého ScrollView. 
