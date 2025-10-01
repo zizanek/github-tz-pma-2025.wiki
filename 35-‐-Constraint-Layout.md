@@ -15,4 +15,36 @@ Nahrazuje starší `RelativeLayout` a často i kombinace vícenásobného použi
 
 - **Vizuální editor (Design mode v Android Studiu)** – jednodušší práce, přetahování prvků myší, editor vytvoří constrainty automaticky.  
 - **XML kód** – méně přehledný u složitých rozvržení, ale dává plnou kontrolu.  
-- V praxi se často kombinuje: návrh ve vizuálním editoru + drobné úpravy v XML.  
+- V praxi se často kombinuje: návrh ve vizuálním editoru + drobné úpravy v XML. 
+
+## Ukázkový XML kód
+
+```xml
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:id="@+id/titleText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Nadpis"
+        android:textSize="20sp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        android:layout_marginTop="32dp"/>
+
+    <Button
+        android:id="@+id/buttonOk"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Potvrdit"
+        app:layout_constraintTop_toBottomOf="@id/titleText"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        android:layout_marginTop="16dp"/>
+</androidx.constraintlayout.widget.ConstraintLayout>
+ ```
