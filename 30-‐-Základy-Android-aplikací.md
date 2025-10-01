@@ -85,3 +85,8 @@ startActivity(intent)
 val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
 startActivity(intent)
 ```
+
+## Intent - shrnutí
+- Intent = prostředník pro komunikaci mezi komponentami.
+- Může být explicitní (přesná třída) nebo implicitní (akce + data).
+- Přes Intent se často posílají data (putExtra / getExtra).
