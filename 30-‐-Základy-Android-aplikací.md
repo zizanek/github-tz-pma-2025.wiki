@@ -16,6 +16,24 @@ Každý layout je kontejner – dědí ze třídy `ViewGroup`, která může obs
 - [**RecyclerView**]() – moderní kontejner pro efektivní práci se seznamy a velkým množstvím dat.
 
 
+# Activity a jejich životní cyklus
+
+**Activity** představuje jednu obrazovku aplikace.  
+Každá aplikace může mít jednu nebo více aktivit, mezi kterými se přechází pomocí **Intentů**.
+
+## Životní cyklus Activity
+
+Životní cyklus určuje, v jakém stavu se aktivita nachází a jaké metody se volají.  
+Hlavní metody jsou:
+
+- `onCreate()` – aktivita se vytváří, probíhá inicializace (nastavení layoutu, proměnné, binding).  
+- `onStart()` – aktivita je viditelná, ale ještě není v popředí.  
+- `onResume()` – aktivita je v popředí a uživatel s ní může pracovat.  
+- `onPause()` – aktivita je částečně zakrytá (např. dialogem), aplikace by měla uložit stav.  
+- `onStop()` – aktivita není viditelná.  
+- `onDestroy()` – aktivita se ukončuje, uvolňují se zdroje.  
+- `onRestart()` – aktivita se znovu spouští po `onStop()`.
+
 ## Doporučení pro praxi
 
 - Pro moderní aplikace se používá zejména **ConstraintLayout** (je nejvýkonnější a univerzální).  
