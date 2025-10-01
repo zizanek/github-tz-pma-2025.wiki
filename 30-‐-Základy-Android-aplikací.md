@@ -45,8 +45,9 @@ Hlavní metody jsou:
 
 # Intent v Androidu
 
-**Intent** je objekt, který slouží ke komunikaci mezi komponentami v Androidu.  
-Pomocí intentů se spouštějí **Activity**, **Service** nebo se posílají data jiným aplikacím.
+Stručně: **Intent** je objekt, který slouží ke komunikaci mezi komponentami v Androidu. Pomocí intentů se spouštějí **Activity**, **Service** nebo se posílají data jiným aplikacím.
+
+V Androidu je Intent objekt, který umožňuje aplikacím komunikovat mezi sebou nebo v rámci jedné aplikace. Slouží k vyjádření záměru provést nějakou akci, například spustit novou aktivitu, odeslat data nebo vyvolat interakci s jinou aplikací. Intenty mohou být explicitní, kdy cíl (např. konkrétní aktivita) je přesně definován, nebo implicitní, kdy se systém pokusí najít vhodnou aplikaci nebo komponentu, která je schopna provést požadovanou akci. Intenty také umožňují předávat data mezi aktivitami pomocí tzv. "extras", což jsou klíč-hodnota páry přenášené v objektu Intent.
 
 ## Typy Intentů
 
