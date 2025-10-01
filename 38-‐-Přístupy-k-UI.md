@@ -55,4 +55,9 @@ class MainActivity : AppCompatActivity() {
 
 ```
 
+### Shrnutí
+
+- **findViewById** – starší, náchylný k chybám, méně pohodlný.  
+- **ViewBinding** – moderní, bezpečný a doporučený přístup.  
+- V nových aplikacích se používá téměř výhradně **ViewBinding**. 
  
