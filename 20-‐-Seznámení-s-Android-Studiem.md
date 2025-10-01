@@ -11,4 +11,4 @@
 ### AAB
 **AAB - Android App Bundle:** Modernější formát. Nahraje se do Google Play a ten z něj generuje optimalizované APK pro konkrétní zařízení (menší velikost). 
 
-Pro testování mimo Google Play se pořád častěji používá APK. 
+Pro testování mimo Google Play se používá spíše APK. 
