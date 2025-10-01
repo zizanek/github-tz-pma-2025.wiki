@@ -15,7 +15,7 @@ Existují dva přístupy:
 
 #### Příklad (Kotlin)
 ```kotlin
-val button: Button = findViewById(R.id.buttonOk)
+val button = findViewById<Button>(R.id.buttonOk)
 button.setOnClickListener {
     Toast.makeText(this, "Kliknuto", Toast.LENGTH_SHORT).show()
 }
