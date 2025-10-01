@@ -30,12 +30,15 @@ button.setOnClickListener {
 
 ```gradle
 android {
+
+    // modification for using viewBinding
     buildFeatures {
         viewBinding = true
     }
 }
 ```
 
+ 
 #### Příklad (Kotlin)
 ```kotlin
 class MainActivity : AppCompatActivity() {
