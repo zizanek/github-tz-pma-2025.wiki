@@ -13,3 +13,11 @@ Každý layout je kontejner – dědí ze třídy `ViewGroup`, která může obs
 - [**TableLayout**]() – uspořádání do tabulky s řádky a sloupci.  
 - [**GridLayout**]() – podobné tabulce, ale flexibilnější pro mřížky.  
 - [**ScrollView**]() – speciální kontejner umožňující **posouvání obsahu**. 
+- [**RecyclerView**]() – moderní kontejner pro efektivní práci se seznamy a velkým množstvím dat.
+
+
+## Doporučení pro praxi
+
+- Pro moderní aplikace se používá zejména **ConstraintLayout** (je nejvýkonnější a univerzální).  
+- Kombinace layoutů je možná, ale čím méně vnoření, tím lepší výkon.  
+- Pro seznamy prvků se používá **RecyclerView** místo dlouhého ScrollView. 
