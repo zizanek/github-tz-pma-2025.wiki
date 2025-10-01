@@ -48,3 +48,16 @@ Nahrazuje starší `RelativeLayout` a často i kombinace vícenásobného použi
         android:layout_marginTop="16dp"/>
 </androidx.constraintlayout.widget.ConstraintLayout>
  ```
+
+## Kdy se CL používá
+
+- Pro složitější obrazovky s více prvky.  
+- Pokud by jinak vzniklo mnoho zanořených LinearLayoutů.  
+- Je doporučený jako výchozí layout v moderních aplikacích.  
+
+### CL - shrnutí
+
+- ConstraintLayout je univerzální a výkonný.  
+- Pro jednoduché UI se rychleji pracuje s LinearLayout.  
+- Návrh ConstraintLayoutu se většinou provádí ve vizuálním editoru.  
+
