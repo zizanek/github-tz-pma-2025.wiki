@@ -67,4 +67,7 @@ val intent = Intent(this, SecondActivity::class.java)
 intent.putExtra("username", "Ondra") // předání dat
 startActivity(intent)
 ```
-
+### Přijetí dat ve druhé aktivitě
+```kotlin
+val username = intent.getStringExtra("username")
+```
