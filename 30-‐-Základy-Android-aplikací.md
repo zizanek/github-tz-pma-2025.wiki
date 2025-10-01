@@ -71,3 +71,17 @@ startActivity(intent)
 ```kotlin
 val username = intent.getStringExtra("username")
 ```
+
+
+### Implicitní Intent (otevření webu)
+```kotlin
+val uri = Uri.parse("https://www.example.com")
+val intent = Intent(Intent.ACTION_VIEW, uri)
+startActivity(intent)
+```
+
+### Implicitní Intent (focení)
+```kotlin
+val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
+startActivity(intent)
+```
