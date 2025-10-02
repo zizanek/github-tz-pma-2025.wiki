@@ -10,7 +10,7 @@ Při tvorbě UI v Androidu se používají speciální jednotky, které zajišť
   - Hlavní jednotka pro **rozměry prvků** (šířky, výšky, okraje).  
   - 1 dp ≈ 1 px na standardním displeji (160 dpi).
 
-- **sp (scale-independent pixels)** – podobné jako dp, ale navíc reaguje na **nastavení velikosti textu** v systému.  
+- **sp (scale-independent pixels)** – podobné jako `dp`, ale navíc reaguje na **nastavení velikosti textu** v systému.  
   - Používá se hlavně pro **písmo**. 
 
 - **pt, in, mm** – méně časté, vycházejí z fyzických jednotek (points, inches, millimeters).  
