@@ -3,7 +3,7 @@ Při tvorbě UI v Androidu se používají speciální jednotky, které zajišť
 
 ## Nejčastější jednotky
 
-- **px (pixels)** – fyzické pixely na displeji  
+- **px (pixels)** – fyzické pixely na displeji.  
   - Nepoužívá se přímo, protože displeje mají různou hustotu. 
 
 - **dp (density-independent pixels)** – „nezávislé pixely“.  
@@ -20,7 +20,18 @@ Při tvorbě UI v Androidu se používají speciální jednotky, které zajišť
 
 - Pro **layouty** používat `dp`.  
 - Pro **texty** používat `sp`.  
-- `px` používat jen výjimečně (např. v grafických výpočtech). 
+- `px` používat jen výjimečně (např. v grafických výpočtech).
+
+## Vysvětlení k *dp**
+- Každý telefon má jinak velký displej a jinou hustotu pixelů (některý má „řidší“ pixely, jiný jich má na cm² více).
+- Pokud by se použily obyčejné pixely (px), na jednom telefonu by **tlačítko bylo obrovské a na jiném úplně titěrné**.
+- Řešením jsou tedy **dp**: „1 dp bude vždycky vypadat přibližně stejně velké na všech telefonech“. Android zařízení si následně na pozadí **přepočítá dp na skutečné pixely**.
+  - Na displeji s nízkým rozlišením: 1 dp ≈ 1 px.
+  - Na displeji s vysokým rozlišením: 1 dp může být klidně 3 px nebo víc
+- Příklad: Pokud zadáme `100dp`, tak na všech telefonech bude mít tlačítko opticky přibližně stejnou velikost, i když v pixelech to bude pokaždé jinak.  
+
+
+
 
 ---
 
