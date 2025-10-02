@@ -22,7 +22,7 @@ Při tvorbě UI v Androidu se používají speciální jednotky, které zajišť
 - Pro **texty** používat `sp`.  
 - `px` používat jen výjimečně (např. v grafických výpočtech).
 
-## Vysvětlení k **dp**
+## Podrobnější vysvětlení k `dp`
 - Každý telefon má jinak velký displej a jinou hustotu pixelů (některý má „řidší“ pixely, jiný jich má na cm² více).
 - Pokud by se použily obyčejné pixely (px), na jednom telefonu by **tlačítko bylo obrovské a na jiném úplně titěrné**.
 - Řešením jsou tedy **dp**: „1 dp bude vždycky vypadat přibližně stejně velké na všech telefonech“. Android zařízení si následně na pozadí **přepočítá dp na skutečné pixely**.
