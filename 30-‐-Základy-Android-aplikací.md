@@ -3,8 +3,15 @@ Při tvorbě UI v Androidu se používají speciální jednotky, které zajišť
 
 ## Nejčastější jednotky
 
-- **px (pixels)** – fyzické pixely na displeji.  
-  → Nepoužívá se přímo, protože displeje mají různou hustotu. 
+- **px (pixels)** – fyzické pixely na displeji  
+  - Nepoužívá se přímo, protože displeje mají různou hustotu. 
+
+- **dp (density-independent pixels)** – „nezávislé pixely“.  
+  - Hlavní jednotka pro **rozměry prvků** (šířky, výšky, okraje).  
+  - 1 dp ≈ 1 px na standardním displeji (160 dpi).
+
+- **sp (scale-independent pixels)** – podobné jako dp, ale navíc reaguje na **nastavení velikosti textu** v systému.  
+  - Používá se hlavně pro **písmo**. 
 
 ---
 
