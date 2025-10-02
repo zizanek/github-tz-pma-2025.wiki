@@ -1,3 +1,8 @@
+# Jednotky při vývoji Android aplikací
+Při tvorbě UI v Androidu se používají speciální jednotky, které zajišťují správné zobrazení na různých zařízeních.
+
+## Nejčastější jednotky
+
 # Layouty v Androidu
 
 Layout určuje, **jak jsou prvky aplikace uspořádány na obrazovce**. 
