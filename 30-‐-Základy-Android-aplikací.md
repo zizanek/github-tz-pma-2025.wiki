@@ -3,6 +3,11 @@ Při tvorbě UI v Androidu se používají speciální jednotky, které zajišť
 
 ## Nejčastější jednotky
 
+- **px (pixels)** – fyzické pixely na displeji.  
+  → Nepoužívá se přímo, protože displeje mají různou hustotu. 
+
+---
+
 # Layouty v Androidu
 
 Layout určuje, **jak jsou prvky aplikace uspořádány na obrazovce**. 
