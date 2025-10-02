@@ -13,6 +13,15 @@ Při tvorbě UI v Androidu se používají speciální jednotky, které zajišť
 - **sp (scale-independent pixels)** – podobné jako dp, ale navíc reaguje na **nastavení velikosti textu** v systému.  
   - Používá se hlavně pro **písmo**. 
 
+- **pt, in, mm** – méně časté, vycházejí z fyzických jednotek (points, inches, millimeters).  
+  - V praxi se skoro nepoužívají.
+
+## Doporučení
+
+- Pro **layouty** používat `dp`.  
+- Pro **texty** používat `sp`.  
+- `px` používat jen výjimečně (např. v grafických výpočtech). 
+
 ---
 
 # Layouty v Androidu
