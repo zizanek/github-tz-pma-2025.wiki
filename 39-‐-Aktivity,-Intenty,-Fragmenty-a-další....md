@@ -1,5 +1,6 @@
 ## Aktivity
 [IT-Network - Intenty](https://www.itnetwork.cz/java/android/intenty)
+
 <a href="https://www.itnetwork.cz/java/android/intenty" target="_blank">IT-Network – Intenty</a>
 
 ## Fragmenty
