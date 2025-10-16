@@ -29,3 +29,48 @@ fun MyApp() {
     }
 }
 ```
+
+## Tradiční přístup (XML + Views)
+- Rozhraní se definuje v XML souborech (activity_main.xml).
+- Každý prvek UI je instance třídy z hierarchie View.
+- V Kotlinu se k prvkům přistupuje pomocí findViewById() nebo View Bindingu.
+- Logika a vzhled jsou oddělené – XML vs. Kotlin/Java kód.
+
+```xml
+<!-- activity_main.xml -->
+<LinearLayout
+xmlns:android="http://schemas.android.com/apk/res/android"
+android:orientation="vertical"
+android:padding="16dp">
+
+
+<TextView
+android:id="@+id/textView"
+android:text="Ahoj, Ondra!"
+android:textSize="20sp" />
+
+
+<Button
+android:id="@+id/button"
+android:text="Klikni" />
+</LinearLayout>
+```
+
+
+```kotlin
+// MainActivity.kt
+class MainActivity : AppCompatActivity() {
+override fun onCreate(savedInstanceState: Bundle?) {
+super.onCreate(savedInstanceState)
+setContentView(R.layout.activity_main)
+
+
+val textView = findViewById<TextView>(R.id.textView)
+val button = findViewById<Button>(R.id.button)
+
+
+button.setOnClickListener {
+    textView.text = "Tlačítko bylo stisknuto!"
+    }
+}}
+```
