@@ -9,7 +9,7 @@ Zároveň vysvětluje rozdíly oproti tradičnímu (imperativnímu) přístupu p
 
 **Jetpack Compose** je framework od Googlu pro tvorbu UI v Kotlinu, který:
 - zjednodušuje a zrychluje vývoj uživatelského rozhraní,
-- používá **deklarativní přístup**,
+- používá **deklarativní přístup** (deklarativní přístup znamená, že "neříkáme" systému jak má něco udělat, ale co má být výsledkem),
 - plně integruje Kotlin (žádné XML),
 - podporuje reaktivní přístup – UI se automaticky přizpůsobuje změnám dat.
 
