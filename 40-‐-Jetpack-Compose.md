@@ -74,3 +74,13 @@ button.setOnClickListener {
     }
 }}
 ```
+
+## Výhody Jetpack Compose
+- Méně kódu, více logiky v Kotlinu
+- Snadné vytváření dynamických a reaktivních UI
+- Lepší správa stavu a integrace s ViewModely
+- Snazší testování a údržba
+- Kompatibilita s existujícími View komponentami
+
+
+
