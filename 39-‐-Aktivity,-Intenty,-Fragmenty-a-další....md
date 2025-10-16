@@ -31,7 +31,7 @@
 ### Základní vlastnosti
 - Představuje **část uživatelského rozhraní** v rámci aktivity.
 - Nemůže existovat samostatně – **vždy musí být v aktivitě**.
-- Sdílí životní cyklus s aktivitou (je na ní závislý).
+- Sdílí životní cyklus s aktivitou (je na ní závislý), ale může mít své vlastní fáze (v podstatě obdoba životního cyklu).
 - Lze ho **opakovaně používat** v různých aktivitách nebo rozloženích.
 - Podporuje **modulární design** – aplikaci lze rozdělit na menší části.
 - Umožňuje přidávání do `BackStacku`, čímž simuluje navigaci uvnitř jedné aktivity.
@@ -48,7 +48,7 @@
 | Vlastnost | Aktivita | Fragment |
 |------------|-----------|-----------|
 | **Samostatnost** | Ano, může běžet samostatně | Ne, musí být uvnitř aktivity |
-| **Životní cyklus** | Řídí Android systém | Řídí aktivita |
+| **Životní cyklus** | Řídí Android systém | Řídí aktivita. Má své vlastní fáze uvnitř životního cyklu aktivity. |
 | **Použití layoutu** | Má vlastní rozhraní (XML / Compose) | Vložené do layoutu aktivity |
 | **Navigace** | Přechod mezi aktivitami (`Intent`) | Přechod mezi fragmenty (`FragmentManager`) |
 | **Znovupoužitelnost** | Omezená | Vysoká (možno použít na více místech) |
