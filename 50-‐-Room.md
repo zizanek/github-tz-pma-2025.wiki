@@ -76,3 +76,8 @@ val noteDao = db.noteDao()
 ---
 
 > Room = jednoduchý způsob, jak uložit a načíst data v Android aplikaci pomocí objektů místo SQL dotazů.
+
+---
+---
+
+
