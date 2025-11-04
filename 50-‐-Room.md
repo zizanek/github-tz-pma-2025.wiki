@@ -80,4 +80,50 @@ val noteDao = db.noteDao()
 ---
 ---
 
+## Je Room lepší než klasické SQL dotazy?
+
+Ve většině případů **ano**. Room přináší několik klíčových výhod oproti přímému používání SQLite:
+
+---
+
+### Výhody Room
+
+1. **Bezpečnost a kontrola chyb**  
+   - Room kontroluje SQL dotazy už při **kompilaci**, ne až za běhu.  
+   - Pokud uděláme chybu v SQL (např. špatný název sloupce), Android Studio ji hned zvýrazní.
+
+2. **Jednodušší práce s objekty**  
+   - Místo práce s `Cursor` objekty používáme přímo **datové třídy (Entity)**.  
+   - Data se mapují automaticky mezi objektem a tabulkou.
+
+3. **Podpora Coroutines a LiveData / Flow**  
+   - Lze snadno sledovat změny v databázi.  
+   - Perfektní pro **reaktivní aplikace** (např. poznámky, úkoly, statistiky).
+
+4. **Méně boilerplate kódu**  
+   - Stačí pár anotací (`@Insert`, `@Query`, `@Update`…) místo dlouhého kódu s SQL.
+
+---
+
+## Nevýhoda Room
+
+- Je to **další vrstva navíc**, takže u **velmi složitých nebo speciálních SQL dotazů** může být přímé SQLite o něco rychlejší.  
+- Nicméně rozdíl je pro běžné aplikace zanedbatelný.
+
+---
+
+## Shrnutí
+
+| Aspekt | Room | Klasické SQL |
+|--------|------|---------------|
+| Bezpečnost | ✅ kontrola při kompilaci | ❌ chyba až za běhu |
+| Čitelnost | ✅ vysoká | ⚠️ nízká |
+| Práce s objekty | ✅ automatická | ❌ ruční |
+| Rychlost | ⚠️ o něco pomalejší | ✅ mírně rychlejší |
+| Doporučení | ✅ ideální pro běžné aplikace | ⚠️ pro speciální případy |
+
+---
+
+> 🧠 Pro studentské a běžné aplikace je **Room jasná volba** – přehlednější, bezpečnější a moderní.
+
 
