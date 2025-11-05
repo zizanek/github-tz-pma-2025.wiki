@@ -3,7 +3,7 @@
 ```kotlin
 buildFeatures {
         viewBinding = true
-    }
+}
 ```
 
 ```kotlin
