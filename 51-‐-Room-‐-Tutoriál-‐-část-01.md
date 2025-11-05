@@ -48,6 +48,7 @@ implementation("androidx.room:room-runtime:${room_version}")
 ```
  
 - přidáme kompilační část Room - tzv. **annotation processor**:
+  - zapne kompilátor, který generuje DAO kód
   - pomocí pluginu KSP (který jsme aktivovali výše) vezme naše anotace `@Entity` `@Dao` `@Database` a automaticky vygeneruje potřebný kód (např. implementace DAO metod)
   - bez tohoto řádku by Room nefungoval
 
