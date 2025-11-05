@@ -39,12 +39,14 @@ Modulový `build.gradle.kts`
   - Používá ho např. právě Room (generuje databázový kód z anotací `@Entity`, `@Dao`, `@Database`)
   - Bez KSP by Room nemohl vytvořit automaticky všechny třídy a implementace DAO. 
 
-- přidáme:
+- přidáme do projektu hlavní knihovnu Room, která obsahuje:
+  - všechny třídy pro práci s databází (RoomDatabase, DAO, Entity),
+  - runtime logiku (vytváření připojení, migrace atd.).
 ```kotlin
 val room_version = "2.8.3"
 implementation("androidx.room:room-runtime:${room_version}")
 ```
-  -  aaa
+  - aaa
 
 - přidáme:
 ```kotlin
