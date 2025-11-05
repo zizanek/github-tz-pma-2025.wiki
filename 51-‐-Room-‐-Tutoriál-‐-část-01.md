@@ -52,7 +52,7 @@ implementation("androidx.room:room-runtime:${room_version}")
 ksp("androidx.room:room-compiler:$room_version")
 ```
 
-### výsledný kod
+#### výsledný kód
 
 ```kotlin
 plugins {
