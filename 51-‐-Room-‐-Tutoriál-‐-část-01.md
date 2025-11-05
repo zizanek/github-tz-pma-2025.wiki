@@ -35,6 +35,7 @@ plugins {
 Modulový `build.gradle.kts`
 - přidáme:
 `id("com.google.devtools.ksp")`
+- přidáme:
 ```kotlin
 val room_version = "2.8.3"
 implementation("androidx.room:room-runtime:${room_version}")
