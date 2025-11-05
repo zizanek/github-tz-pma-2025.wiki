@@ -35,6 +35,10 @@ plugins {
 Modulový `build.gradle.kts`
 - přidáme:
 `id("com.google.devtools.ksp")`
+  - KSP - Kotlin Symbol Processing – nástroj, který umožňuje generovat kód během kompilace na základě anotací.
+  - Používá ho např. právě Room (generuje databázový kód z anotací `@Entity`, `@Dao`, `@Database`)
+  - Bez KSP by Room nemohl vytvořit automaticky všechny třídy a implementace DAO. 
+
 - přidáme:
 ```kotlin
 val room_version = "2.8.3"
