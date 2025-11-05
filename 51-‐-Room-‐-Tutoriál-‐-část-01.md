@@ -46,13 +46,13 @@ Modulový `build.gradle.kts`
 val room_version = "2.8.3"
 implementation("androidx.room:room-runtime:${room_version}")
 ```
-  - aaa
-
-- přidáme:
+ 
+- přidáme kompilační část Room - tzv. **annotation processor**:
 ```kotlin
 ksp("androidx.room:room-compiler:$room_version")
 ```
-  - aaa  
+
+### výsledný kod
 
 ```kotlin
 plugins {
