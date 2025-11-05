@@ -13,3 +13,5 @@ binding = ActivityMainBinding.inflate(layoutInflater)
 setContentView(binding.root)
 
 ```
+
+## 1) Databázová vrstva aplikace - gradle soubory
