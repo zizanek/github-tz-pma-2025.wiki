@@ -1,5 +1,6 @@
 ## 0) příprava pro viewBinding
-```
+
+```kotlin
 buildFeatures {
         viewBinding = true
     }
