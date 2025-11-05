@@ -1,1 +1,1 @@
-aaa
+2) Databázová vrstva aplikace - 
