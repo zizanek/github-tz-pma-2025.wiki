@@ -99,11 +99,12 @@
 
 ```
 
-7) Vytvoření Layoutu - Layout pro přidání poznámky - activity_add_note.xml
+## 7) Vytvoření Layoutu - Layout pro přidání poznámky - activity_add_note.xml
 
 - V tomto kroku vytvoříme layout pro obrazovku, kde uživatel může přidat novou poznámku (`activity_add_note.xml`).
 - Tento layout bude obsahovat textová pole pro název a obsah poznámky a tlačítko pro její uložení.
 - Tato obrazovka se otevře po kliknutí na plovoucí tlačítko (FAB) z hlavní obrazovky případně na klasické tlačítko pokud zvolíme lineární layout.
+- `ScrollView` umožní posouvání obsahu (užitečné při delších poznámkách)
 
  
 
