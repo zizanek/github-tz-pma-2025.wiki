@@ -99,6 +99,8 @@
 
 ```
 
+7) Vytvoření Layoutu - Layout pro přidání poznámky - activity_add_note.xml
+
 ```xml
 xxx
 ```
