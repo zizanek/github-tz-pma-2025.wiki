@@ -90,7 +90,7 @@ abstract class NoteHubDatabase : RoomDatabase() {
 - Ve složce `data` vytvoříme `object` soubor `NoteHubDatabaseInstance.kt`.
 - Jedná se o singleton, který se stará o přístup k databázi.
 - Tím zajistíme, že se databáze vytvoří jen jednou a používá se ve všech částech aplikace společně.
-- _Poznámka: Singleton je návrhový vzor, který zajišťuje, že v celé aplikaci existuje právě jedna instance určité třídy._ 
+- _Poznámka: Singleton je návrhový vzor, který zajišťuje, že v celé aplikaci existuje právě jedna instance určité třídy - u databází je to důležité kvůli výkonu a správné synchronizaci přístupů k datům.._ 
 
 
 ```kotlin
