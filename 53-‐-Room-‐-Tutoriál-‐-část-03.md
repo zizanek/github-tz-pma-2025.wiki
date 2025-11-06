@@ -101,8 +101,55 @@
 
 7) Vytvoření Layoutu - Layout pro přidání poznámky - activity_add_note.xml
 
+- V tomto kroku vytvoříme layout pro obrazovku, kde uživatel může přidat novou poznámku (`activity_add_note.xml`).
+- Tento layout bude obsahovat textová pole pro název a obsah poznámky a tlačítko pro její uložení.
+- Tato obrazovka se otevře po kliknutí na plovoucí tlačítko (FAB) z hlavní obrazovky případně na klasické tlačítko pokud zvolíme lineární layout.
+
+ 
+
 ```xml
-xxx
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    tools:context=".AddNoteActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Název poznámky -->
+        <EditText
+            android:id="@+id/editTextTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Název poznámky"
+            android:inputType="textCapSentences"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Obsah poznámky -->
+        <EditText
+            android:id="@+id/editTextContent"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:gravity="top"
+            android:hint="Obsah poznámky"
+            android:inputType="textMultiLine"
+            android:layout_marginBottom="20dp" />
+
+        <!-- Tlačítko pro uložení -->
+        <Button
+            android:id="@+id/btnSaveNote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Uložit poznámku" />
+    </LinearLayout>
+</ScrollView>
+
 ```
 
 ```xml
