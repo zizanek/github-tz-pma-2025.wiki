@@ -59,6 +59,39 @@ interface NoteDao {
 }
 ```
 
+## 4) Databázová vrstva aplikace - Database - NoteHubDatabase.kt
+
+- Ve složce `data` vytvoříme `class` soubor `NoteHubDatabase.kt`.
+- V něm definujeme třídu, která bude představovat hlavní databázovou třídu Room – bude určovat, jaké entity (tabulky) databáze obsahuje a jaké DAO poskytuje.
+- Bude se jednat o `abstract class`, protože protože Room automaticky vygeneruje její konkrétní implementaci při kompilaci.
+- My pouze určujeme, jak má databáze vypadat, ale neimplementujeme její metody ručně.
+- Zjednodušeně: třída `NoteHubDatabase` je návrh databáze, podle kterého si Room vygeneruje vlastní „skutečnou“ třídu, kterou pak aplikace používá.
+
+
+```kotlin
+package com.example.myapp012amynotehub.data
+
+import androidx.room.Database
+import androidx.room.RoomDatabase
+
+@Database(
+    entities = [Note::class],
+    version = 1,
+    exportSchema = false
+)
+
+abstract class NoteHubDatabase : RoomDatabase() {
+    abstract fun noteDao(): NoteDao
+}
+```
+
+```kotlin
+xxx
+```
+
+```kotlin
+xxx
+```
 
 ```kotlin
 xxx
