@@ -86,4 +86,4 @@ dependencies {
 
 ```
 
-**Po těchto krocích je potřeba provést Gradle Sync (ikonka slona) !!!**
+_** Po těchto krocích je potřeba provést Gradle Sync (ikonka slona) !!!**_
