@@ -1,4 +1,4 @@
-## 2) Databázová vrstva aplikace - Entity - Note.kt
+##2) Databázová vrstva aplikace - Entity - Note.kt
 
 - Vytvoříme složku/package `data` a v ní `Data class` soubor `Note.kt`.
 - Tento soubor představuje jednu tabulku v databázi – tzv. Entity.
