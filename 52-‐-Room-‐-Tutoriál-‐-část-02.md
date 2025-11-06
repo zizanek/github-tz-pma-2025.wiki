@@ -108,7 +108,7 @@ object NoteHubDatabaseInstance {
 
     /*@Volatile znamená, že proměnná je viditelná pro všechna vlákna okamžitě. */
     /* V praxi: když se v jednom vlákně změní hodnota (např. INSTANCE databáze),
-ostatní vlákna uvidí tu novou hodnotu hned — ne až po zpoždění z cache paměti. */
+       ostatní vlákna uvidí tu novou hodnotu hned — ne až po zpoždění z cache paměti. */
     @Volatile
     private var INSTANCE: NoteHubDatabase? = null
 
