@@ -6,7 +6,7 @@
 - Pomocí anotace `@Entity` Room pozná, že má podle této třídy vytvořit tabulku, a anotace `@PrimaryKey` určuje, který sloupec bude unikátní identifikátor (ID).
 
 
-```
+```kotlin
 package com.example.myapp012amynotehub.data
 
 import androidx.room.Entity
@@ -129,16 +129,4 @@ object NoteHubDatabaseInstance {
         }
     }
 }
-```
-
-```kotlin
-xxx
-```
-
-```kotlin
-xxx
-```
-
-```kotlin
-xxx
 ```
