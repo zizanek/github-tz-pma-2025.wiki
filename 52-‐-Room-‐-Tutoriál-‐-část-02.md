@@ -85,6 +85,13 @@ abstract class NoteHubDatabase : RoomDatabase() {
 }
 ```
 
+## 5) Databázová vrstva aplikace - Správa instance databáze - NoteHubDatabaseInstance.kt
+
+- Ve složce `data` vytvoříme `class` soubor `NoteHubDatabaseInstance.kt`.
+- Jedná se o singleton, který se stará o přístup k databázi.
+- _Poznámka: Singleton je návrhový vzor, který zajišťuje, že v celé aplikaci existuje právě jedna instance určité třídy._ 
+
+
 ```kotlin
 xxx
 ```
