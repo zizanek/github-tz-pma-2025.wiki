@@ -2,7 +2,7 @@
 
 - Room je **součást Android Jetpacku**, která zjednodušuje práci s databází **SQLite**.  
 - Umožňuje ukládat data přímo do zařízení (offline), ale místo psaní SQL dotazů se pracuje s **objekty (entity)** a **rozhraními (DAO)**.
-- Funguje jako abstrakční vrstva nad SQLite, která vývojářům ulehčuje práci s databází.
+- Funguje jako abstraktní vrstva nad SQLite, která vývojářům ulehčuje práci s databází.
 ---
 
 ## Základní princip
