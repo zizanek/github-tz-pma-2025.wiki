@@ -1,6 +1,6 @@
 ## 2) Databázová vrstva aplikace - Entity - Note.kt
 
-- Vytvoříme složku/package `data` a v ní `Data class` soubor `Note.kt`.
+- [ ] Vytvoříme složku/package `data` a v ní `Data class` soubor `Note.kt`.
 - Tento soubor představuje jednu tabulku v databázi – tzv. Entity.
 - Každá instance třídy Note odpovídá jednomu řádku v tabulce.
 - Pomocí anotace `@Entity` Room pozná, že má podle této třídy vytvořit tabulku, a anotace `@PrimaryKey` určuje, který sloupec bude unikátní identifikátor (ID).
