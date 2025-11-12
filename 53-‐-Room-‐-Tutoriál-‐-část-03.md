@@ -196,8 +196,13 @@ class AddNoteActivity : AppCompatActivity() {
 
             val note = Note(title = title, content = content)
 
+            // Spustí korutinu na vlákně určeném pro vstupně/výstupní operace (IO),
+            // které jsou vhodné pro práci s databází, aby se nezablokovalo UI.
             CoroutineScope(Dispatchers.IO).launch {
+                // Uložení poznámky do databáze na vlákně pro IO operace (nezablokuje UI)
                 noteDao.insert(note)
+
+                // Po uložení zavře tuto aktivitu a vrátí se zpět na hlavní obrazovku
                 finish()
             }
         }
