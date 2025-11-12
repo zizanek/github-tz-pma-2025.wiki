@@ -207,10 +207,15 @@ class AddNoteActivity : AppCompatActivity() {
 ```
 
 
-## 9) AddNoteActivity.kt
+## 9) Úprava MainActivity.kt
+Nastavíme, aby se po kliknutí na FAB v hlavní aktivitě se otevřela AddNoteActivity.
 
-```xml
-xxx
+```kotlin
+// Po kliknutí na FAB otevře AddNoteActivity
+binding.fabAddNote.setOnClickListener {
+ val intent = Intent(this, AddNoteActivity::class.java)
+            startActivity(intent)
+}
 ```
 
 ```xml
