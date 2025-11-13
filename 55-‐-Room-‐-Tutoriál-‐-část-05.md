@@ -71,8 +71,30 @@
 ```
 
 ### 13.2) Úprava `NoteAdapter.kt`
+- Přidáme dva callbacky do konstruktoru Adapteru.
+- To nám umožní reagovat na kliknutí na ikonku EDIT a DELETE mimo adapter, například v `MainActivity`.
 
-Nová upravená verze `NoteAdapter.kt`
+```kotlin
+class NoteAdapter(
+    private val onEditClick: (Note) -> Unit,
+    private val onDeleteClick: (Note) -> Unit
+)
+```
+
+- V `onBindViewHolder` přidáme obsluhu kliků na ikonky
+
+```kotlin
+holder.binding.ivEdit.setOnClickListener {
+    onEditClick(currentNote)
+}
+
+holder.binding.ivDelete.setOnClickListener {
+    onDeleteClick(currentNote)
+}
+```
+
+
+Nová aktuální upravená verze `NoteAdapter.kt`
 
 ```kotlin
 package com.example.myapp012amynotehub
