@@ -50,14 +50,18 @@ adapter = NoteAdapter(
             android:id="@+id/etEditTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Upravit název" />
+            android:hint="Upravit název"
+            android:layout_marginBottom="12dp"
+            />
 
         <EditText
             android:id="@+id/etEditContent"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="200dp"
             android:hint="Upravit obsah"
-            android:layout_marginTop="12dp" />
+            android:layout_marginTop="12dp"
+            android:inputType="textMultiLine"
+            />
 
         <Button
             android:id="@+id/btnSaveChanges"
@@ -67,8 +71,9 @@ adapter = NoteAdapter(
             android:layout_marginTop="20dp" />
     </LinearLayout>
 </ScrollView>
-```
 
+```
+### 14.) Logika v `EditNoteActivity.kt`
 
 
 
