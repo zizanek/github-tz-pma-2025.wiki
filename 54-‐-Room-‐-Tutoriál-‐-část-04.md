@@ -1,7 +1,13 @@
 # 11) RecyclerView – Zobrazení seznamu poznámek
 
-RecyclerView je moderní komponenta Androidu pro zobrazování seznamů. Používá se vždy, když chceme zobrazit více položek pod sebou.
+- RecyclerView je moderní komponenta Androidu pro zobrazování seznamů. Používá se vždy, když chceme zobrazit více položek pod sebou.
+- Recykluje zobrazení jednotlivých řádků.
+- Nevytváří nové a nové view pro každý řádek (to by bylo pomalé), ale:
+  - vytvoří jen několik zobrazení (view),
+  - a když položka zmizí ze stránky, znovu použije její view pro novou položku.
+- Díky tomu je rychlý, úsporný a stabilní, i když máme stovky nebo tisíce položek.
 
+Dílčí části:
 - layout pro jednu položku (jednu poznámku) → item_note.xml
 - NoteAdapter.kt – adaptér pro RecyclerView
 - úprava MainActivity, aby načítala data z Room přes Flow a zobrazovala je
@@ -96,6 +102,26 @@ class NoteAdapter : RecyclerView.Adapter<NoteAdapter.NoteViewHolder>() {
 
 ### 11.3) Úprava MainActivity - načítání dat z Room a zobrazování v RecyclerView
 
+
+```xml
+xxx
+```
+
+```xml
+xxx
+```
+
+```xml
+xxx
+```
+
+```xml
+xxx
+```
+
+```xml
+xxx
+```
 
 ```xml
 xxx
