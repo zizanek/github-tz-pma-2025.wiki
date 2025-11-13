@@ -145,7 +145,9 @@ class EditNoteActivity : AppCompatActivity() {
 }
 ```
 
-## 15 - navazující úkoly
+## 15 - navazující úkoly pro studenty
+
+Úkoly rozšiřují aplikaci o reálné funkcionality, se kterými se setkáte v praxi.
 
 ### 15.1 – Potvrzení při mazání poznámky
 
