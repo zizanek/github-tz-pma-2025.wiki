@@ -138,7 +138,7 @@ class NoteAdapter : RecyclerView.Adapter<NoteAdapter.NoteViewHolder>() {
 
 Celý aktuální kód `MainActivit.kt`
 
-```xml
+```kotlin
 package com.example.myapp012amynotehub
 
 import android.content.Intent
@@ -199,18 +199,6 @@ class MainActivity : AppCompatActivity() {
 }
 ```
 
-```xml
-xxx
-```
+### 12) Zkouška funkčnosti s využitím nástroje App Inspection
+- Spustíme aplikaci, zkusíme editovat nějakou poznámku a sledujeme, zda se poznámka v **RecyclerView** aktualizuje.
 
-```xml
-xxx
-```
-
-```xml
-xxx
-```
-
-```xml
-xxx
-```
