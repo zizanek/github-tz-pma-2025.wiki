@@ -231,7 +231,6 @@ binding.fabAddNote.setOnClickListener {
 - V App Inspection můžeme:
   - prohlížet data
   - editovat řádky
-  - mazat řádky
   - spouštět SQL dotazy
 
 
