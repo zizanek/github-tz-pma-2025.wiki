@@ -93,7 +93,7 @@ holder.binding.ivDelete.setOnClickListener {
 ```
 
 
-Nová aktuální upravená verze `NoteAdapter.kt`
+Nová aktuální upravená verze `NoteAdapter.kt`:
 
 ```kotlin
 package com.example.myapp012amynotehub
@@ -156,7 +156,50 @@ class NoteAdapter(
 ```
 
 ### 13.3) Úprava `MainActivity.kt`
+- Přidáme dvě nové proměnné nahoru do třídy - bby adapter i DAO byly dostupné v celé aktivitě
+```kotlin
+private lateinit var noteDao: NoteDao
+private lateinit var adapter: NoteAdapter
+```
 
+- Adapter už není bez parametrů – nyní má callbacky
+- Adapter nyní předává kliknutí do MainActivity, kde se řeší mazání / editace.
+Původní:
+```kotlin
+val adapter = NoteAdapter()
+```
+**NOVÉ — doplněny callbacky:**
+```kotlin
+adapter = NoteAdapter(
+    onEditClick = { note ->
+        // editace bude později
+    },
+    onDeleteClick = { note ->
+        deleteNote(note)
+    }
+)
+```
+
+- DAO se nyní ukládá do proměnné, ne do lokálního `val`
+Původní:
+```kotlin
+val noteDao = NoteHubDatabaseInstance.getDatabase(this).noteDao()
+```
+**NOVÉ:**
+```kotlin
+noteDao = NoteHubDatabaseInstance.getDatabase(this).noteDao()
+```
+
+
+```kotlin
+```
+
+```kotlin
+```
+
+
+
+Nová aktuální upravená verze `MainActivity.kt`:
 ```kotlin
 package com.example.myapp012amynotehub
 
