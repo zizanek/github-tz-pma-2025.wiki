@@ -156,7 +156,7 @@ class NoteAdapter(
 ```
 
 ### 13.3) Úprava `MainActivity.kt`
-- Přidáme dvě nové proměnné nahoru do třídy - bby adapter i DAO byly dostupné v celé aktivitě
+- Přidáme dvě nové proměnné nahoru do třídy - aby adapter i DAO byly dostupné v celé aktivitě
 ```kotlin
 private lateinit var noteDao: NoteDao
 private lateinit var adapter: NoteAdapter
