@@ -62,6 +62,15 @@ Je to speciální způsob práce s asynchronním kódem, který:
 
 ### 11.2) Vytvoření `NoteAdapter.kt` (RecyclerView.Adapter)
 - New → Kotlin Class/File
+- `NoteAdapter.kt` je třída, která propojuje data z databáze (seznam poznámek) s grafickým zobrazením v `RecyclerView`.
+- RecyclerView sám neumí zobrazit jednotlivé položky. Má jen informaci, že má zobrazit nějaký seznam.
+- Adaptér zajistí:
+  - kolik položek má ukázat,
+  - jak každá položka vypadá (layout),
+  - jaké konkrétní údaje se do ní mají vložit (title, content),
+  - jak reagovat na kliknutí na tlačítka v každé položce (mazání, editace). 
+
+Můžete si to představit tak, že RecyclerView je „prázdná tabulka“ a **Adapter je nástroj, který ji umí vyplnit daty**.
 
 ```kotlin
 package com.example.myapp012amynotehub
