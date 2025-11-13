@@ -77,62 +77,61 @@ Nová upravená verze `NoteAdapter.kt`
 ```kotlin
 package com.example.myapp012amynotehub
 
-import android.content.Intent
-import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.myapp012amynotehub.data.NoteHubDatabaseInstance
-import com.example.myapp012amynotehub.databinding.ActivityMainBinding
-import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.launch
+import android.view.LayoutInflater
+import android.view.ViewGroup
+import androidx.recyclerview.widget.RecyclerView
+import com.example.myapp012amynotehub.data.Note
+import com.example.myapp012amynotehub.databinding.ItemNoteBinding
 
-class MainActivity : AppCompatActivity() {
+// DOPLNĚNO: callbacky pro editaci a mazání
+class NoteAdapter(
+    private val onEditClick: (Note) -> Unit,
+    private val onDeleteClick: (Note) -> Unit
+) : RecyclerView.Adapter<NoteAdapter.NoteViewHolder>() {
 
-    private lateinit var binding: ActivityMainBinding
+    // Seznam poznámek, které se mají zobrazit
+    private var notes: List<Note> = emptyList()
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
+    // ViewHolder drží binding jednoho itemu (jedné poznámky)
+    class NoteViewHolder(val binding: ItemNoteBinding) :
+        RecyclerView.ViewHolder(binding.root)
 
-        //setContentView(R.layout.activity_main)
+    // Vytvoří nový ViewHolder – tedy grafiku jedné položky v seznamu
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): NoteViewHolder {
+        val binding = ItemNoteBinding.inflate(
+            LayoutInflater.from(parent.context), parent, false
+        )
+        return NoteViewHolder(binding)
+    }
 
-        binding = ActivityMainBinding.inflate(layoutInflater)
-        setContentView(binding.root)
+    // Naplní jednu položku daty z konkrétní poznámky (title + content)
+    override fun onBindViewHolder(holder: NoteViewHolder, position: Int) {
+        val currentNote = notes[position]
 
-        // Po kliknutí na FAB otevře AddNoteActivity
-        binding.fabAddNote.setOnClickListener {
-            val intent = Intent(this, AddNoteActivity::class.java)
-            startActivity(intent)
+        holder.binding.tvNoteTitle.text = currentNote.title
+        holder.binding.tvNoteContent.text = currentNote.content
+
+        // DOPLNĚNO: Kliknutí na EDIT ikonu
+        holder.binding.ivEdit.setOnClickListener {
+            onEditClick(currentNote)
         }
 
-
-        /* Zobrazování poznámek */
-
-        // 1) Vytvoření adaptéru
-        val adapter = NoteAdapter()
-
-        // 2) Nastavení RecyclerView
-        binding.recyclerViewNotes.layoutManager = LinearLayoutManager(this)
-        binding.recyclerViewNotes.adapter = adapter
-
-        // 3) Získání DAO
-        val noteDao = NoteHubDatabaseInstance.getDatabase(applicationContext).noteDao()
-
-        // 4) Pozorování dat pomocí Flow z Room
-        // Spustí korutinu v rámci životního cyklu aktivity.
-        // Když se aktivita zničí, korutina se automaticky ukončí.
-        lifecycleScope.launch {
-            // Sleduje Flow. Kdykoli se změní data v DB → seznam se okamžitě obnoví.
-            noteDao.getAllNotes().collectLatest { notes ->
-                //Pošle nová data do adapteru, aby se překreslil RecyclerView.
-                adapter.submitList(notes)
-            }
+        // DOPLNĚNO: Kliknutí na DELETE ikonu
+        holder.binding.ivDelete.setOnClickListener {
+            onDeleteClick(currentNote)
         }
     }
+
+    // Vrátí počet poznámek → RecyclerView ví, kolik řádků má vykreslit
+    override fun getItemCount(): Int = notes.size
+
+    // Aktualizuje seznam poznámek a obnoví zobrazení
+    fun submitList(newNotes: List<Note>) {
+        notes = newNotes
+        notifyDataSetChanged() // oznámí RecyclerView, že má překreslit data
+    }
 }
+
 ```
 
 
