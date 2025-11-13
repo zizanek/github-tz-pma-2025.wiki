@@ -73,7 +73,7 @@ adapter = NoteAdapter(
 </ScrollView>
 
 ```
-### 14.) Logika v `EditNoteActivity.kt`
+### 14.4) Logika v `EditNoteActivity.kt`
 - DAO
 - načtení ID z intentu
 - načtení poznámky z DB
