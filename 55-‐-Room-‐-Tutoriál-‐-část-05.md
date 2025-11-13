@@ -3,8 +3,6 @@
 - upravit `NoteAdapter.kt` → zajistit kliknutí na koš
 - upravit `MainActivity.kt` → zavolat delete(note)
 
-
-
 ### 13.1) Úprava `item_note.xml`
 - Upravíme layout `item_note.xml`.
 - Přidáme ikonku koše (mazání) a tužky (editace).
@@ -157,9 +155,75 @@ class NoteAdapter(
 
 ```
 
+### 13.3) Úprava `MainActivity.kt`
 
 ```kotlin
-xxxx
+package com.example.myapp012amynotehub
+
+import android.content.Intent
+import android.os.Bundle
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.myapp012amynotehub.data.Note
+import com.example.myapp012amynotehub.data.NoteDao
+import com.example.myapp012amynotehub.data.NoteHubDatabaseInstance
+import com.example.myapp012amynotehub.databinding.ActivityMainBinding
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
+
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityMainBinding
+    private lateinit var noteDao: NoteDao
+    private lateinit var adapter: NoteAdapter
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        binding.fabAddNote.setOnClickListener {
+            val intent = Intent(this, AddNoteActivity::class.java)
+            startActivity(intent)
+        }
+
+        // DAO
+        noteDao = NoteHubDatabaseInstance.getDatabase(applicationContext).noteDao()
+
+        // Adapter s callbacky
+        adapter = NoteAdapter(
+            onEditClick = { note ->
+                // sem později doplníme editaci
+            },
+            onDeleteClick = { note ->
+                deleteNote(note)
+            }
+        )
+
+        // RecyclerView
+        binding.recyclerViewNotes.layoutManager = LinearLayoutManager(this)
+        binding.recyclerViewNotes.adapter = adapter
+
+        // Flow
+        lifecycleScope.launch {
+            noteDao.getAllNotes().collectLatest { notes ->
+                adapter.submitList(notes)
+            }
+        }
+    }
+
+    private fun deleteNote(note: Note) {
+        lifecycleScope.launch(Dispatchers.IO) {
+            noteDao.delete(note)
+        }
+    }
+}
 ```
 
 
