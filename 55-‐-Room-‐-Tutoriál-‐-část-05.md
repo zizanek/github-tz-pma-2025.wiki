@@ -164,6 +164,7 @@ private lateinit var adapter: NoteAdapter
 
 - Adapter už není bez parametrů – nyní má callbacky
 - Adapter nyní předává kliknutí do MainActivity, kde se řeší mazání / editace.
+
 Původní:
 ```kotlin
 val adapter = NoteAdapter()
@@ -181,23 +182,25 @@ adapter = NoteAdapter(
 ```
 
 - DAO se nyní ukládá do proměnné, ne do lokálního `val`
+
 Původní:
 ```kotlin
 val noteDao = NoteHubDatabaseInstance.getDatabase(this).noteDao()
 ```
+
 **NOVÉ:**
 ```kotlin
 noteDao = NoteHubDatabaseInstance.getDatabase(this).noteDao()
 ```
 
-
+- Přidáme funkci pro mazání poznámky
 ```kotlin
+private fun deleteNote(note: Note) {
+    lifecycleScope.launch(Dispatchers.IO) {
+        noteDao.delete(note)
+    }
+}
 ```
-
-```kotlin
-```
-
-
 
 Nová aktuální upravená verze `MainActivity.kt`:
 ```kotlin
