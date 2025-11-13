@@ -12,7 +12,7 @@
 
 
 ### 14.2) Úprava `MainActivity.kt`
-- V MainActivity spustíme EditNoteActivity
+- V **MainActivity** přidáme část kódu, která spustí **EditNoteActivity**
 
 ```kotlin
 adapter = NoteAdapter(
@@ -28,10 +28,49 @@ adapter = NoteAdapter(
 
 ```
 
+### 14.3) Layout pro EditNoteActivity - `activity_edit_note.xml`
+- Použijeme stejnou strukturu jako u AddNote, ale idčka elementů budou jiná.
+
 ```xml
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    tools:context=".AddNoteActivity">
 
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
 
+        <EditText
+            android:id="@+id/etEditTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Upravit název" />
+
+        <EditText
+            android:id="@+id/etEditContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Upravit obsah"
+            android:layout_marginTop="12dp" />
+
+        <Button
+            android:id="@+id/btnSaveChanges"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Uložit změny"
+            android:layout_marginTop="20dp" />
+    </LinearLayout>
+</ScrollView>
 ```
+
+
+
 
 ```xml
 
