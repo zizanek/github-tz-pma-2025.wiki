@@ -223,15 +223,15 @@ binding.fabAddNote.setOnClickListener {
 }
 ```
 
-```xml
-xxx
-```
+## 10) Postup, jak zobrazit databázi v Android Studiu (AS)
+- Spustíme aplikaci na emulátoru nebo telefonu.
+- V AS otevřeme **View → Tool Windows → App Inspection**.
+- V App Inspection vybereme **Databases**.
+- Databáze se objeví až poté, co proběhne první inicializace Room a hlavně vytvoříme alespoň 1 záznam.
+- V App Inspection můžeme:
+  - prohlížet data
+  - editovat řádky
+  - mazat řádky
+  - spouštět SQL dotazy
 
 
-```xml
-xxx
-```
-
-```xml
-xxx
-```
