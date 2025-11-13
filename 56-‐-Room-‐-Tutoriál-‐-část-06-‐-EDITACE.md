@@ -169,6 +169,7 @@ Cílem je, aby uživatel omylem nevymazal obsah aplikace bez potvrzení.
 ### 15.2 – Zobrazení ID poznámky při editaci
 
 Úkolem je doplnit do `EditNoteActivity` zobrazení ID poznámky.
+Můžete ID zobrazovat i v seznamu poznámek na domovské obrazovce.
 
 **Požadavky:**
 - Do layoutu `activity_edit_note.xml` přidat needitovatelné pole (např. `TextView`).
