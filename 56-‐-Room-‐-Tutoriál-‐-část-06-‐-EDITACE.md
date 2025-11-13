@@ -39,7 +39,7 @@ adapter = NoteAdapter(
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:padding="16dp"
-    tools:context=".AddNoteActivity">
+    tools:context=".EditNoteActivity">
 
     <LinearLayout
         android:layout_width="match_parent"
