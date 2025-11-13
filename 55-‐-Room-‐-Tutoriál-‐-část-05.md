@@ -196,6 +196,8 @@ noteDao = NoteHubDatabaseInstance.getDatabase(this).noteDao()
 - Přidáme funkci pro mazání poznámky
 ```kotlin
 private fun deleteNote(note: Note) {
+    // spustí se asynchronní úkol na vlákně určeném pro práci s databází
+    // a ukončí se automaticky, když se aktivita zničí
     lifecycleScope.launch(Dispatchers.IO) {
         noteDao.delete(note)
     }
@@ -265,6 +267,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun deleteNote(note: Note) {
+        // spustí se asynchronní úkol na vlákně určeném pro práci s databází
+        // a ukončí se automaticky, když se aktivita zničí
         lifecycleScope.launch(Dispatchers.IO) {
             noteDao.delete(note)
         }
