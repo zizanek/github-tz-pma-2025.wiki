@@ -14,7 +14,7 @@
 ### 14.2) Úprava `MainActivity.kt`
 - V MainActivity spustíme EditNoteActivity
 
-```xml
+```kotlin
 adapter = NoteAdapter(
     onEditClick = { note ->
         val intent = Intent(this, EditNoteActivity::class.java)
