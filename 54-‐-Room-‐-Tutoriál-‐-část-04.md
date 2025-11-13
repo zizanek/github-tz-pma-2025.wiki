@@ -22,7 +22,7 @@ Je to speciální způsob práce s asynchronním kódem, který:
 - je přehlednější než callbacky
 - umí čekat (suspend) bez blokování
 
-## 11.1) Vytvoření layoutu pro jednu poznámku - item_note.xml
+## 11.1) Vytvoření layoutu pro jednu poznámku - `item_note.xml`
 - Každá položka v RecyclerView musí mít vlastní layout, který určuje, jak bude jedna poznámka v seznamu vypadat.
 - **New → Layout Resource File** (File name: `item_note`; Root element: `LinearLayout`)
 
@@ -60,7 +60,7 @@ Je to speciální způsob práce s asynchronním kódem, který:
 ```
 
 
-### 11.2) Vytvoření NoteAdapter.kt (RecyclerView.Adapter)
+### 11.2) Vytvoření `NoteAdapter.kt` (RecyclerView.Adapter)
 - New → Kotlin Class/File
 
 ```kotlin
@@ -108,15 +108,95 @@ class NoteAdapter : RecyclerView.Adapter<NoteAdapter.NoteViewHolder>() {
 }
 ```
 
-### 11.3) Úprava MainActivity - načítání dat z Room a zobrazování v RecyclerView
+### 11.3) Úprava `MainActivit.kt` - načítání dat z Room a zobrazování v RecyclerView
 
+```kotlin
 
-```xml
-xxx
+        /* Zobrazování poznámek */
+
+        // 1) Vytvoření adaptéru
+        val adapter = NoteAdapter()
+
+        // 2) Nastavení RecyclerView
+        binding.recyclerViewNotes.layoutManager = LinearLayoutManager(this)
+        binding.recyclerViewNotes.adapter = adapter
+
+        // 3) Získání DAO
+        val noteDao = NoteHubDatabaseInstance.getDatabase(applicationContext).noteDao()
+
+        // 4) Pozorování dat pomocí Flow z Room
+        // Spustí korutinu v rámci životního cyklu aktivity.
+        // Když se aktivita zničí, korutina se automaticky ukončí.
+        lifecycleScope.launch {
+            // Sleduje Flow. Kdykoli se změní data v DB → seznam se okamžitě obnoví.
+            noteDao.getAllNotes().collectLatest { notes ->
+                //Pošle nová data do adapteru, aby se překreslil RecyclerView.
+                adapter.submitList(notes)
+            }
+        }
 ```
 
+Celý aktuální kód `MainActivit.kt`
+
 ```xml
-xxx
+package com.example.myapp012amynotehub
+
+import android.content.Intent
+import android.os.Bundle
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.myapp012amynotehub.data.NoteHubDatabaseInstance
+import com.example.myapp012amynotehub.databinding.ActivityMainBinding
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
+
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityMainBinding
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        //setContentView(R.layout.activity_main)
+
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        // Po kliknutí na FAB otevře AddNoteActivity
+        binding.fabAddNote.setOnClickListener {
+            val intent = Intent(this, AddNoteActivity::class.java)
+            startActivity(intent)
+        }
+
+
+        /* Zobrazování poznámek */
+
+        // 1) Vytvoření adaptéru
+        val adapter = NoteAdapter()
+
+        // 2) Nastavení RecyclerView
+        binding.recyclerViewNotes.layoutManager = LinearLayoutManager(this)
+        binding.recyclerViewNotes.adapter = adapter
+
+        // 3) Získání DAO
+        val noteDao = NoteHubDatabaseInstance.getDatabase(applicationContext).noteDao()
+
+        // 4) Pozorování dat pomocí Flow z Room
+        // Spustí korutinu v rámci životního cyklu aktivity.
+        // Když se aktivita zničí, korutina se automaticky ukončí.
+        lifecycleScope.launch {
+            // Sleduje Flow. Kdykoli se změní data v DB → seznam se okamžitě obnoví.
+            noteDao.getAllNotes().collectLatest { notes ->
+                //Pošle nová data do adapteru, aby se překreslil RecyclerView.
+                adapter.submitList(notes)
+            }
+        }
+    }
+}
 ```
 
 ```xml
