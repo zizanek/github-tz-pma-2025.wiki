@@ -73,6 +73,7 @@
 ### 13.2) Úprava `NoteAdapter.kt`
 - Přidáme dva callbacky do konstruktoru Adapteru.
 - To nám umožní reagovat na kliknutí na ikonku EDIT a DELETE mimo adapter, například v `MainActivity`.
+- Adapter tedy nezajišťuje mazání ani editaci. Pouze předá informaci do `MainActivity`, kde se vše vyřeší.
 
 ```kotlin
 class NoteAdapter(
