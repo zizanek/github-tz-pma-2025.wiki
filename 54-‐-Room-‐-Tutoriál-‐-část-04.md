@@ -14,6 +14,14 @@ Dílčí části:
 - připojení adaptéru k RecyclerView
 
 
+Poznámka: 
+#### **coroutine** = způsob, jak spouštět úlohy na pozadí, aniž by se blokovalo UI.
+Je to speciální způsob práce s asynchronním kódem, který:
+- nezatěžuje hlavní vlákno (UI thread)
+- nezpůsobuje zamrznutí aplikace
+- je přehlednější než callbacky
+- umí čekat (suspend) bez blokování
+
 ## 11.1) Vytvoření layoutu pro jednu poznámku - item_note.xml
 - Každá položka v RecyclerView musí mít vlastní layout, který určuje, jak bude jedna poznámka v seznamu vypadat.
 - **New → Layout Resource File** (File name: `item_note`; Root element: `LinearLayout`)
