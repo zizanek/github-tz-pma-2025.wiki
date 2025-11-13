@@ -143,15 +143,32 @@ class EditNoteActivity : AppCompatActivity() {
 
     }
 }
-
 ```
 
-```xml
+## 15 - navazující úkoly
 
+### 15.1 – Potvrzení při mazání poznámky
 
-```
+Úkolem je doplnit potvrzovací dialog, který se zobrazí před smazáním poznámky.
 
-```xml
+**Požadavky:**
+- Po kliknutí na ikonu koše se má zobrazit `AlertDialog`.
+- Dialog musí obsahovat:
+  - Text: „Opravdu chcete smazat tuto poznámku?“
+  - Tlačítko **ANO** → provede smazání
+  - Tlačítko **NE** → dialog zavřít, nic nedělat
+- Samotné mazání musí zůstat běžet v `Dispatchers.IO`.
+- UI (dialog) poběží na hlavním vlákně.
 
+Cílem je, aby uživatel omylem nevymazal obsah aplikace bez potvrzení.
 
-```
+---
+
+### 15.2 – Zobrazení ID poznámky při editaci
+
+Úkolem je doplnit do `EditNoteActivity` zobrazení ID poznámky.
+
+**Požadavky:**
+- Do layoutu `activity_edit_note.xml` přidat needitovatelné pole (např. `TextView`).
+- V aktivitě načíst ID z Intentu.
+- Zobrazit ID v TextView.
