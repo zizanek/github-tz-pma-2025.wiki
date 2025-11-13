@@ -145,11 +145,11 @@ class EditNoteActivity : AppCompatActivity() {
 }
 ```
 
-## 15 - navazující úkoly pro studenty
+## 15) navazující úkoly pro studenty
 
 Úkoly rozšiřují aplikaci o reálné funkcionality, se kterými se setkáte v praxi.
 
-### 15.1 – Potvrzení při mazání poznámky
+### 15.1) Úkol - Potvrzení při mazání poznámky
 
 Úkolem je doplnit potvrzovací dialog, který se zobrazí před smazáním poznámky.
 
@@ -166,7 +166,7 @@ Cílem je, aby uživatel omylem nevymazal obsah aplikace bez potvrzení.
 
 ---
 
-### 15.2 – Zobrazení ID poznámky při editaci
+### 15.2) Úkol - Zobrazení ID poznámky při editaci
 
 Úkolem je doplnit do `EditNoteActivity` zobrazení ID poznámky.
 Můžete ID zobrazovat i v seznamu poznámek na domovské obrazovce.
@@ -175,3 +175,17 @@ Můžete ID zobrazovat i v seznamu poznámek na domovské obrazovce.
 - Do layoutu `activity_edit_note.xml` přidat needitovatelné pole (např. `TextView`).
 - V aktivitě načíst ID z Intentu.
 - Zobrazit ID v TextView.
+
+### 15.3) Úkol - Přidání nového atributu k poznámce
+- Vymyslete si další atribut a ten přidejte k poznámce. Doporučuji zatím spíše nějaký jednoduchý, např. `priority`.
+- Cílem je naučit se, jak se přidává nový sloupec do Room databáze a jak se tato změna promítne do všech vrstev aplikace (DB → DAO → UI → Adapter → Activity).
+
+#### Migrace DB
+- Kdykoli v Room databázi změníte strukturu tabulky (například přidáním nového sloupce), Room to vyhodnotí jako změnu „schématu“ databáze.  
+- Proto je nutné upravit **verzi databáze** a provést **migraci**.
+- Migrace říká Roomu, co má udělat, když se změní struktura tabulky:
+  - buď databázi znovu vytvořit (destruktivní migrace),
+  - nebo upravit existující tabulku bez ztráty dat (klasická migrace).
+- Bez migrace by aplikace spadla, protože Room by zjistil, že existující databáze na zařízení neodpovídá nové definici tabulky.
+
+Zkuste sami zjistit, **co vše je nutné změnit v souvislosti s migrací**, abyste mohli přidat nový atribut do entity `Note`.
