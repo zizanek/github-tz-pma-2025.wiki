@@ -189,3 +189,32 @@ Můžete ID zobrazovat i v seznamu poznámek na domovské obrazovce.
 - Bez migrace by aplikace spadla, protože Room by zjistil, že existující databáze na zařízení neodpovídá nové definici tabulky.
 
 Zkuste sami zjistit, **co vše je nutné změnit v souvislosti s migrací**, abyste mohli přidat nový atribut do entity `Note`.
+
+---
+
+## 16) Oprava chyby/bugu, který způsobuje pád aplikace na reálném telefonu
+
+Na minulém cvičení někteří z vás zjistily, že pokud se aplikace spustí na reálném telefonu, tak spadne. Dělo se to hlavně na starších telefonech.
+
+chybu způsobuje následující řádek u elementu `floatingactionbutton` v souboru `activity_main.xml`
+
+```xml
+app:backgroundTint="@android:color/system_inverse_primary_dark"
+```
+
+stačí příslušný řádek upravit např. takto
+```xml
+android:backgroundTint="@color/black"
+```
+
+případně si v souboru `colors.xml` vydefinovat vlastní barvu a tu použít
+```xml
+<color name="fab_button_bg">#FFC107</color>
+```
+
+```xml
+android:backgroundTint="@color/fab_button_bg"
+```
+
+
+ 
