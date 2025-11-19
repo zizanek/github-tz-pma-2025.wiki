@@ -194,7 +194,7 @@ Zkuste sami zjistit, **co vše je nutné změnit v souvislosti s migrací**, aby
 
 ## 16) Oprava chyby/bugu, který způsobuje pád aplikace na reálném telefonu
 
-Na minulém cvičení někteří z vás zjistily, že pokud se aplikace spustí na reálném telefonu, tak spadne. Dělo se to hlavně na starších telefonech.
+Na minulém cvičení někteří z vás zjistily, že pokud se aplikace spustí na reálném telefonu, tak spadne. Děje se to hlavně na starších telefonech.
 
 chybu způsobuje následující řádek u elementu `floatingactionbutton` v souboru `activity_main.xml`
 
