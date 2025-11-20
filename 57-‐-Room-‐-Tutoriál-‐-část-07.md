@@ -1,6 +1,6 @@
 ## 17) Přidání dalších atributů k poznámce
-- k poznámce přidáme časové razítko
-- k poznámce přidáme atribut kategorie
+- k poznámce přidáme automatické časové razítko (`createdAt`) -
+- k poznámce přidáme atribut kategorie (`category`) - třeba spinner
 
 ### 17.1) Úprava `Note.kt`
 - přidáme další atributy
