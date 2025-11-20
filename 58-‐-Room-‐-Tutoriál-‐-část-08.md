@@ -212,27 +212,81 @@ class AddNoteActivity : AppCompatActivity() {
   <summary>Zdrojový kód</summary>
 
 ```kotlin
-XXX
+    // SEARCH - Vyhledává v titulku nebo obsahu poznámky
+    @Query("""
+        SELECT * 
+        FROM note_table 
+        WHERE title LIKE '%' || :search || '%' 
+           OR content LIKE '%' || :search || '%'
+        ORDER BY id DESC
+    """)
+    fun searchNotes(search: String): Flow<List<Note>>
+
+    //@Query("SELECT * FROM note_table WHERE title LIKE '%' || :search || '%' OR content LIKE '%' || :search || '%' ORDER BY id DESC")
+    //fun searchNotes(search: String): Flow<List<Note>>
 ```
 </details>
 
 ---
 
+### 19.2) Úprava layoutu hlavní aktivity (`activity_add_note.xml`)
+- Do layoutu přidáme **SearchView**. Umístíme nad `RecyclerView`. Nesmíme zapomenout na správné uchycené elementů v rámci constraint layoutu.
+
 <details>
   <summary>Zdrojový kód</summary>
 
-```kotlin
-XXX
+```xml
+    <!-- SearchView přichycený pod nadpis -->
+    <SearchView
+        android:id="@+id/searchView"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:queryHint="Hledat poznámky..."
+        app:layout_constraintTop_toBottomOf="@id/tvTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginBottom="16dp" />
+
+    <!-- RecyclerView pod SearchView -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerViewNotes"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scrollbars="vertical"
+        app:layout_constraintTop_toBottomOf="@id/searchViewNotes"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp"/>
 ```
 </details>
 
 ---
 
+### 19.3) Přidání logiky pro vyhledávání do hlavní aktivity `MainActivity.kt`
+- Na konec funkce `onCreate` tzn. pod sekci označenou `// Flow` přidáme následující kód, který zajistí full textové vyhledávání
+
 <details>
   <summary>Zdrojový kód</summary>
 
 ```kotlin
-XXX
+        // --- Vyhledávání v poznámkách ---
+        binding.searchViewNotes.setOnQueryTextListener(object : android.widget.SearchView.OnQueryTextListener {
+            override fun onQueryTextSubmit(query: String?): Boolean {
+                return false // nepotřebujeme ošetřit odeslání
+            }
+
+            override fun onQueryTextChange(newText: String?): Boolean {
+                val searchText = newText ?: ""
+
+                lifecycleScope.launch {
+                    noteDao.searchNotes(searchText).collectLatest { notes ->
+                        adapter.submitList(notes)
+                    }
+                }
+                return true
+            }
+        })
 ```
 </details>
 
