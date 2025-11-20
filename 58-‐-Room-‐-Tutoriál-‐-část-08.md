@@ -264,6 +264,11 @@ class AddNoteActivity : AppCompatActivity() {
 ---
 
 ### 19.3) Přidání logiky pro vyhledávání do hlavní aktivity `MainActivity.kt`
+- Na začátek funkce `onCreate` přidáme následující value `searchQuery`
+
+```kotlin
+val searchQuery = MutableStateFlow("")
+```
 - Na konec funkce `onCreate` tzn. pod sekci označenou `// Flow` přidáme následující kód, který zajistí full textové vyhledávání
 
 <details>
@@ -271,22 +276,32 @@ class AddNoteActivity : AppCompatActivity() {
 
 ```kotlin
         // --- Vyhledávání v poznámkách ---
+        // Listener SearchView: změna textu → změní hodnotu Flow
         binding.searchViewNotes.setOnQueryTextListener(object : android.widget.SearchView.OnQueryTextListener {
-            override fun onQueryTextSubmit(query: String?): Boolean {
-                return false // nepotřebujeme ošetřit odeslání
-            }
+            override fun onQueryTextSubmit(query: String?): Boolean = false
 
             override fun onQueryTextChange(newText: String?): Boolean {
-                val searchText = newText ?: ""
-
-                lifecycleScope.launch {
-                    noteDao.searchNotes(searchText).collectLatest { notes ->
-                        adapter.submitList(notes)
-                    }
-                }
+                searchQuery.value = newText ?: ""
                 return true
             }
         })
+
+        // Jeden společný collector, který reaguje na změnu textu
+        lifecycleScope.launch {
+            searchQuery.collectLatest { text ->
+                if (text.isEmpty()) {
+                    // Zobrazit všechny poznámky
+                    noteDao.getAllNotes().collectLatest { notes ->
+                        adapter.submitList(notes)
+                    }
+                } else {
+                    // Zobrazit filtrované poznámky
+                    noteDao.searchNotes(text).collectLatest { notes ->
+                        adapter.submitList(notes)
+                    }
+                }
+            }
+        }
 ```
 </details>
 
