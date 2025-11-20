@@ -1,5 +1,6 @@
 ## Co je potřeba promyslet:
 - Jak využiji DB
+- Jak zapojit identitu hráče
 - Herní mechanika
 - UI
 
