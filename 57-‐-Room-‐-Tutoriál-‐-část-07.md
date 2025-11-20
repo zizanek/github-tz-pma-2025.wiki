@@ -207,7 +207,11 @@ private val MIGRATION_2_3 = object : Migration(2, 3) {
 .addMigrations(MIGRATION_1_2, MIGRATION_2_3)    
 ```
 
-
+#### Souhrn:
+Kdykoli přidáme nový sloupec, uděláme tři věci: 
+- zvýšíme verzi,
+- vytvoříme migraci,
+- přidáme migraci do builderu.
 
 <details>
   <summary>Zdrojový kód</summary>
