@@ -2,7 +2,7 @@
 - XXX
 
 ### 18.1) Úprava layoutu `activity_add_note.xml`
-- přidáme spinner pro přidání kategorie
+- Přidáme `spinner` pro výběr kategorie.
 
 <details>
   <summary>Zdrojový kód</summary>
