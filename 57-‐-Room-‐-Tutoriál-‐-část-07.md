@@ -47,7 +47,7 @@ data class Note(
 
 - přidáme migraci `MIGRATION_1_2` do `NoteHubDatabaseInstance.kt`
 ```kotlin
-/**
+     /**
      * MIGRACE z verze 1 na 2:
      * Přidáme dva nové sloupce:
      * - createdAt (Long)
