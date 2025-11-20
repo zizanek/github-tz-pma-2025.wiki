@@ -91,7 +91,7 @@ data class Note(
 </details>
 
 
-a do funkce `getDatabase` přidáme
+a ve funkci `getDatabase` přidáme do builderu
 
 ```kotlin
   .addMigrations(MIGRATION_1_2)
@@ -168,37 +168,45 @@ object NoteHubDatabaseInstance {
 </details>
 
 - Aplikaci nyní spustíme (!!! pozor bez odinstalace).
-- V emulátoru si můžeme pomocí nástroje App Inspection ověřit verzi pomocí SQL (Run Query)
+- V emulátoru si můžeme pomocí nástroje App Inspection ověřit verzi pomocí SQL (Run Query).
+- Samozřejmě také uvidíme přidané sloupce přímo v tabulce.
 ```sql
 PRAGMA user_version;    
 ```
 
 
-<details>
-  <summary>Zdrojový kód</summary>
+### 17.3) Jak na další migraci ???
+
+- V anotaci @Database:
 
 ```kotlin
-xxx    
+@Database(…, version = 3)
 ```
-</details> 
 
-
-<details>
-  <summary>Zdrojový kód</summary>
-
-```kotlin
-xxx    
-```
-</details> 
-
+- Vytvoříme novou migraci v `NoteHubDatabaseInstance.kt`
+- např. přidáme sloupec `color`
 
 <details>
   <summary>Zdrojový kód</summary>
 
 ```kotlin
-xxx    
+private val MIGRATION_2_3 = object : Migration(2, 3) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            "ALTER TABLE note_table ADD COLUMN color TEXT NOT NULL DEFAULT 'yellow'"
+        )
+    }
+}    
 ```
 </details> 
+
+
+- Přidáme migraci do builderu v `NoteHubDatabaseInstance.kt`
+
+```kotlin
+.addMigrations(MIGRATION_1_2, MIGRATION_2_3)    
+```
+
 
 
 <details>
