@@ -70,23 +70,27 @@
 ```
 </details>
 
-
+- do `binding.btnSaveNote.setOnClickListener` přidáme
 
 <details>
   <summary>Zdrojový kód</summary>
 
 ```kotlin
-XXX
+         val category = binding.spinnerCategory.selectedItem.toString()
 ```
 </details>
 
-
+- a také zde v `binding.btnSaveNote.setOnClickListener` upravíme `val note`
 
 <details>
   <summary>Zdrojový kód</summary>
 
 ```kotlin
-XXX
+            val note = Note(
+                title = title,
+                content = content,
+                category = category,
+                createdAt = now)
 ```
 </details>
 
