@@ -231,7 +231,7 @@ class AddNoteActivity : AppCompatActivity() {
 
 ---
 
-### 19.2) Úprava layoutu hlavní aktivity (`activity_add_note.xml`)
+### 19.2) Úprava layoutu hlavní aktivity (`MainActivity.xml`)
 - Do layoutu přidáme **SearchView**. Umístíme nad `RecyclerView`. Nesmíme zapomenout na správné uchycené elementů v rámci constraint layoutu.
 
 <details>
