@@ -55,13 +55,18 @@
 ```
 </details>
 
-
+- logika pro datum
 
 <details>
   <summary>Zdrojový kód</summary>
 
 ```kotlin
-XXX
+        // ---------- Datum vytvoření ----------
+        val now = System.currentTimeMillis()
+        val formatted = SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.getDefault())
+            .format(Date(now))
+
+        binding.textCreatedAtInfo.text = "Vytvořeno: $formatted"
 ```
 </details>
 
