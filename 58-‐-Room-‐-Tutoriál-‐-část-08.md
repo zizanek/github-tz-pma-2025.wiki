@@ -1,8 +1,8 @@
 ## 18) Implementace nových atributů do UI
 - implementace kategorie do UI
-  - ukládání kategorie
-  - zobrazování kategorie
-  - editace kategorie 
+  - ukládání kategorie (společně)
+  - zobrazování kategorie (studenti samostatně)
+  - editace kategorie (studenti samostatně) 
 
 ### 18.1) Úprava layoutu `activity_add_note.xml`
 - Přidáme `spinner` pro výběr kategorie.
