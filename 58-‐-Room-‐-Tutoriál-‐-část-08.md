@@ -240,7 +240,7 @@ class AddNoteActivity : AppCompatActivity() {
 ```xml
     <!-- SearchView přichycený pod nadpis -->
     <SearchView
-        android:id="@+id/searchView"
+        android:id="@+id/searchViewNotes"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:queryHint="Hledat poznámky..."
