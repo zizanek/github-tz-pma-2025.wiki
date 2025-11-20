@@ -17,7 +17,13 @@
 ```
 </details>
 
+
+
 - celý aktuální kód `Note.kt`
+
+<details>
+  <summary>Zdrojový kód</summary>
+
 ```kotlin
 package com.example.myapp012amynotehub.data
 
@@ -37,6 +43,8 @@ data class Note(
     val category: String = "General"
 )
 ```
+
+</details>
 
 ### 17.2) Migrace DB
 - úprava verze v souboru `NoteHubDatabase.kt`
