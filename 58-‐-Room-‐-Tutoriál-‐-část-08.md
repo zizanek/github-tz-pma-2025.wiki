@@ -17,7 +17,7 @@
 ```
 </details>
 
-Můžeme přidat i sekci pro datum, byť zde nebude mít žádný velký význam.
+- Můžeme přidat i sekci pro datum, byť zde nebude mít žádný velký význam.
 
 <details>
   <summary>Zdrojový kód</summary>
@@ -35,11 +35,23 @@ Můžeme přidat i sekci pro datum, byť zde nebude mít žádný velký význam
 </details>
 
 
+### 18.2) Úprava logiky `AddNoteActivity.kt`
+
+- naplnění kategorií a logika pro spinner
+
 <details>
   <summary>Zdrojový kód</summary>
 
 ```kotlin
-XXX
+        // ---------- Kategorie (Spinner) ----------
+        val categories = listOf("General", "Škola", "Práce", "Osobní")
+
+        val adapter = ArrayAdapter(
+            this,
+            R.layout.simple_spinner_item,
+            categories
+        )
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
 ```
 </details>
 
