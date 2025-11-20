@@ -4,13 +4,14 @@
 - Herní mechanika
 - UI
 
+Tohle je pouze ukázka toho, jak lze nad hrou uvažovat. Osobité a individuální přístupy samozřejmě vítány.
 
-## Využití DB
+# 1) Využití DB
 Vaším úkolem je navrhnout hru, která bude využívat **Room Database**.  
 Níže máte několik návrhů, jakým způsobem můžete databázi využít.  
 **Můžete si však vymyslet i úplně vlastní variantu**, pokud v ní bude Room DB dávat smysl.
 
-### Návrh A – databáze otázek (kvízová hra)
+## Návrh A – databáze otázek (kvízová hra)
 
 **Možná struktura tabulky:** `questions`  
 - `id`  
@@ -25,7 +26,7 @@ Níže máte několik návrhů, jakým způsobem můžete databázi využít.
 
 ---
 
-### Návrh B – ukládání výsledků hráče
+## Návrh B – ukládání výsledků hráče
 
 **Možná struktura tabulky:** `results`  
 - `id`  
@@ -38,7 +39,7 @@ Níže máte několik návrhů, jakým způsobem můžete databázi využít.
 
 ---
 
-### Návrh C – ukládání herního postupu (progress)
+## Návrh C – ukládání herního postupu (progress)
 
 **Možná struktura tabulky:** `progress`  
 - `id`  
@@ -52,7 +53,7 @@ Níže máte několik návrhů, jakým způsobem můžete databázi využít.
 
 ---
 
-### Vlastní varianta
+## Vlastní varianta
 
 Pokud máte jiný nápad na využití Room DB (např. slovíčka, zápis špatných odpovědí, inventář, denní úkoly…),  
 **můžete si vytvořit vlastní strukturu databáze a vlastní typ hry**.
@@ -60,5 +61,50 @@ Pokud máte jiný nápad na využití Room DB (např. slovíčka, zápis špatn�
 Hlavní podmínka:  
 > Aplikace musí alespoň někde **ukládat a načítat data pomocí Room DB**.
 
-## Identita hráče
+---
+---
+
+# 2) Identita hráče
 Aplikace by alespoň jednoduchým způsobem měla pracovat s identitou hráče.
+
+---
+---
+
+# 3) Herní mechanika
+
+Nápady:
+- Kvízová hra
+- Matematické / fyzikální příklady
+- Slovní zásoba
+- Geometrické obrazce
+- Jiná hra podle fantazie
+
+---
+---
+
+# 4) Uživatelské rozhraní
+- Hlavní menu
+- Herní obrazovka
+- Obrazovka s výsledky / historií / herním progresem
+- ??? Nastavení aplikace
+- ??? Editor otázek
+
+---
+---
+# 5) 
+ 
+Aplikace musí:
+- používat Room Database,
+- mít alespoň jedno místo, kde probíhá zápis do databáze,
+- mít alespoň jedno místo, kde probíhá čtení z databáze,
+- reagovat na změny dat,
+- fungovat i při prázdné databázi (např. zobrazit „Žádné výsledky“),
+- pracovat nějakým způsobem s identitou hráče
+- ...
+- ...
+
+
+
+
+---
+---
