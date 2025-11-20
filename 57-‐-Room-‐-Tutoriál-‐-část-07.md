@@ -167,14 +167,12 @@ object NoteHubDatabaseInstance {
 ```
 </details>
 
-
-<details>
-  <summary>Zdrojový kód</summary>
-
-```kotlin
-xxx    
+- Aplikaci nyní spustíme (!!! pozor bez odinstalace).
+- V emulátoru si můžeme pomocí nástroje App Inspection ověřit verzi pomocí SQL (Run Query)
+```sql
+PRAGMA user_version;    
 ```
-</details>
+
 
 <details>
   <summary>Zdrojový kód</summary>
