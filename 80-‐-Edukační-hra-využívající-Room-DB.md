@@ -91,7 +91,7 @@ Nápady:
 
 ---
 ---
-# 5) 
+# 5) Funkční požadavky
  
 Aplikace musí:
 - používat Room Database,
