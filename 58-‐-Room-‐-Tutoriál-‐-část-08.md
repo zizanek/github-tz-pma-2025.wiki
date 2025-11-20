@@ -37,6 +37,7 @@
 ```
 </details>
 
+---
 
 ### 18.2) Úprava logiky `AddNoteActivity.kt`
 
@@ -189,6 +190,7 @@ class AddNoteActivity : AppCompatActivity() {
 ```
 </details>
 
+---
 
 
 <details>
@@ -199,17 +201,7 @@ XXX
 ```
 </details>
 
-
-
-<details>
-  <summary>Zdrojový kód</summary>
-
-```kotlin
-XXX
-```
-</details>
-
-
+---
 
 <details>
   <summary>Zdrojový kód</summary>
@@ -219,7 +211,7 @@ XXX
 ```
 </details>
 
-
+---
 
 <details>
   <summary>Zdrojový kód</summary>
@@ -229,6 +221,16 @@ XXX
 ```
 </details>
 
+---
 
+<details>
+  <summary>Zdrojový kód</summary>
+
+```kotlin
+XXX
+```
+</details>
+
+---
 
 
