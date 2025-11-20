@@ -201,7 +201,12 @@ class AddNoteActivity : AppCompatActivity() {
 </details>
 
 ---
+---
 
+## 19) Vyhledávání podle zadaného řetězce
+- Do hlavní aktivity přidáme možnost "fultextově" vyhledávat v poznámkách podle zadaného řetězce. Prohledávat budeme jak `title`, tak i `content`.
+
+### 19.1) Upravíme DAO (`NoteDao.kt`)
 
 <details>
   <summary>Zdrojový kód</summary>
