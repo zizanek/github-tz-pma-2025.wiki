@@ -6,7 +6,7 @@
 - přidáme další atributy
 
 <details>
-  <summary>Rozklikni mě</summary>
+  <summary>Zdrojový kód</summary>
 
 ```kotlin
     // nový atribut 1 — timestamp
@@ -15,7 +15,6 @@
     // nový atribut 2 — kategorie
     val category: String = "General"
 ```
-
 </details>
 
 - celý aktuální kód `Note.kt`
