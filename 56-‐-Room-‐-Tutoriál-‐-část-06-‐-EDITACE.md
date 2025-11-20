@@ -216,5 +216,11 @@ případně si v souboru `colors.xml` vydefinovat vlastní barvu a tu použít
 android:backgroundTint="@color/fab_button_bg"
 ```
 
+nebo použijeme systémovou primární barvu
+```xml
+android:backgroundTint="?attr/colorPrimary"
+```
+
+
 
  
