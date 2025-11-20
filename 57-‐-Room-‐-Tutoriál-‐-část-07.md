@@ -7,6 +7,7 @@
 
 <details>
   <summary>Rozklikni mě</summary>
+
 ```kotlin
     // nový atribut 1 — timestamp
     val createdAt: Long = System.currentTimeMillis(),
@@ -14,6 +15,7 @@
     // nový atribut 2 — kategorie
     val category: String = "General"
 ```
+
 </details>
 
 - celý aktuální kód `Note.kt`
