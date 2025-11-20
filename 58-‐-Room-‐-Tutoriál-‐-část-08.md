@@ -1,24 +1,36 @@
-## 18) Přidání dalších atributů k poznámce
+## 18) Implementace nových atributů do UI
 - XXX
 
-### 18.1) XXX
-- xxx
+### 18.1) Úprava layoutu `activity_add_note.xml`
+- přidáme spinner pro přidání kategorie
 
 <details>
   <summary>Zdrojový kód</summary>
 
-```kotlin
-XXX
+```xml
+<!-- Kategorie (Spinner) -->
+<Spinner
+  android:id="@+id/spinnerCategory"
+  android:layout_width="match_parent"
+  android:layout_height="wrap_content"
+  android:layout_marginBottom="20dp" />
 ```
 </details>
 
-
+Můžeme přidat i sekci pro datum, byť zde nebude mít žádný velký význam.
 
 <details>
   <summary>Zdrojový kód</summary>
 
-```kotlin
-XXX
+```xml
+        <!-- Datum vytvoření - pouze info -->
+        <TextView
+            android:id="@+id/textCreatedAtInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Vytvořeno: ---"
+            android:textColor="@android:color/darker_gray"
+            android:layout_marginBottom="20dp" />
 ```
 </details>
 
