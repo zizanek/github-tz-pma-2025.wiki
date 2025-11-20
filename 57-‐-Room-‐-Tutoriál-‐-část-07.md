@@ -49,6 +49,9 @@ data class Note(
 ### 17.2) Migrace DB
 - úprava verze v souboru `NoteHubDatabase.kt`
 
+<details>
+  <summary>Zdrojový kód</summary>
+
 ```kotlin
 @Database(
     entities = [Note::class],
@@ -57,7 +60,13 @@ data class Note(
 )   
 ```
 
+</details>
+
 - přidáme migraci `MIGRATION_1_2` do `NoteHubDatabaseInstance.kt`
+
+<details>
+  <summary>Zdrojový kód</summary>
+
 ```kotlin
      /**
      * MIGRACE z verze 1 na 2:
@@ -79,6 +88,8 @@ data class Note(
         }
     }    
 ```
+</details>
+
 
 a do funkce `getDatabase` přidáme
 
@@ -87,6 +98,9 @@ a do funkce `getDatabase` přidáme
 ```
 
 - celý aktuální kód `NoteHubDatabaseInstance.kt`
+
+<details>
+  <summary>Zdrojový kód</summary>
 
 ```kotlin
 package com.example.myapp012amynotehub.data
@@ -151,15 +165,48 @@ object NoteHubDatabaseInstance {
     }
 }    
 ```
+</details>
+
+
+<details>
+  <summary>Zdrojový kód</summary>
 
 ```kotlin
 xxx    
 ```
+</details>
+
+<details>
+  <summary>Zdrojový kód</summary>
 
 ```kotlin
 xxx    
 ```
+</details> 
+
+
+<details>
+  <summary>Zdrojový kód</summary>
 
 ```kotlin
 xxx    
 ```
+</details> 
+
+
+<details>
+  <summary>Zdrojový kód</summary>
+
+```kotlin
+xxx    
+```
+</details> 
+
+
+<details>
+  <summary>Zdrojový kód</summary>
+
+```kotlin
+xxx    
+```
+</details> 
