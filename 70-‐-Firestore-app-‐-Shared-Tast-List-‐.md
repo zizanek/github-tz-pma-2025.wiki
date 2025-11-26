@@ -21,7 +21,7 @@ Připojíme aplikaci k Firebase, aby se ti automaticky stáhl google-services.js
 1. Otevřeme projekt **MyApp014aSharedTaskList** v Android Studiu.
 2. V horním menu klikneme na **Tools → Firebase**.
 3. V pravém panelu zvolíme **Cloud Firestore → Get started with Cloud Firestore**.
-4. Klikneme na tlačítko **Connect your app to Firebase**.
+4. V sekci **Connect your app to Firebase** klikneme na tlačítko **Connect to Firebase**.
 5. Vybereme náš vytvořený Firebase projekt.
 6. Potvrdíme připojení a počkáme na dokončení.
 
