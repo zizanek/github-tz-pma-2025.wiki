@@ -1,4 +1,4 @@
-# 01) Vytvoření projektu
+# 01) Vytvoření Firebase projektu
 
 Přihlásíme se ke Google účtu.
 
@@ -13,3 +13,7 @@ Zadáním názvu se nám vytvoří se nám také project ID - to případně mů
 V dalším kroku můžeme přidat možnosti Google Analytics - ale pro naše účely nepotřebujeme, takže toto vypneme. Je s tím totiž spojené další zbytečné nastavovaní (souhlasy apod.)
 
 Pokračujeme až k tlačítku Create project - projekt se následně chvíli připravuje.
+
+# 02) Propojení Android Studia s Firebase projektem
+
+Připojíme aplikaci k Firebase, aby se ti automaticky stáhl google-services.json a upravil Gradle.
