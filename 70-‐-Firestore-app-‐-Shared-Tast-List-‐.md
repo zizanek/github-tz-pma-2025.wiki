@@ -35,3 +35,6 @@ Po úspěšném připojení Android Studio automaticky:
 
 Pokračujeme až když synchronizace proběhne bez chyby.
 
+
+https://firebase.google.com/docs/firestore/quickstart#android
+
