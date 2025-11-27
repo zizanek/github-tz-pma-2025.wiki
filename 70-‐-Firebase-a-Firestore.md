@@ -18,7 +18,7 @@ Cílem Firebase je **urychlit vývoj** a **umožnit aplikacím komunikovat s clo
 ---
 
 ## Co je Cloud Firestore?
-**Cloud Firestore** je cloudová NoSQL databáze od Googlu.  
+**Cloud Firestore** je cloudová NoSQL (přesněji Document-oriented NoSQL database - dokumentová databáze) databáze od Googlu.  
 Je součástí Firebase a slouží k ukládání a sdílení dat mezi zařízeními.
 
 ### Hlavní vlastnosti:
