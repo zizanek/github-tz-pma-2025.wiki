@@ -51,3 +51,72 @@ buildFeatures {
     viewBinding = true
 }
 ```
+
+# 3) Vytvoření Layoutu (`activity_main.xml`)
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <EditText
+        android:id="@+id/inputTask"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Nový úkol..."
+        android:padding="12dp" />
+
+    <Button
+        android:id="@+id/buttonAdd"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Přidat"
+        android:layout_marginTop="12dp" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerViewTasks"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="16dp"
+        android:layout_weight="1" />
+
+</LinearLayout>
+```
+
+
+```xml
+
+```
+
+
+
+```xml
+
+```
+
+
+
+```xml
+
+```
+
+
+
+```xml
+
+```
+
+
+
+```xml
+
+```
+
+
+
+```xml
+
+```
