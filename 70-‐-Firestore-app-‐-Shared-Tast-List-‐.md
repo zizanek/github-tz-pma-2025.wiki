@@ -109,10 +109,45 @@ data class Task(
 
 ```
 
+# 5) Vytvoření RecyclerView adapteru
 
+Adapter bude mít jednoduché zobrazení:
+- Text úkolu,
+- Checkbox pro označení splněno,
+- Ikonu pro smazání úkolu.
+
+## 5.1) Vytvoření layoutu pro jednu položku seznamu (`item_task.xml`)
+
+Vytvoříme soubor `app/src/main/res/layout/item_task.xml`
 
 ```xml
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:padding="12dp">
 
+    <CheckBox
+        android:id="@+id/checkCompleted"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+
+    <TextView
+        android:id="@+id/textTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="12dp"
+        android:textSize="16sp" />
+
+    <ImageView
+        android:id="@+id/imageDelete"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:padding="4dp"
+        android:src="@drawable/baseline_delete_24"/>
+</LinearLayout>
 ```
 
 
