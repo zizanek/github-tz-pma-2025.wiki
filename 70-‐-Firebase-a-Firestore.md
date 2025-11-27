@@ -87,3 +87,7 @@ Slouží pouze k ukládání dat a práci s nimi.
 ## Jak Firestore ukládá data?
 Firestore ukládá data v hierarchii:
 
+kolekce (např. "tasks")
+└── dokument (automatické ID generované Firestorem)
+├── pole: title = "Nakoupit"
+└── pole: completed = false
