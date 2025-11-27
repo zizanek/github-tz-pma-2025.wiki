@@ -341,10 +341,14 @@ class MainActivity : AppCompatActivity() {
             }
     }
 
+
     private fun listenForTasks() {
         db.collection("tasks")
+            // Sleduje kolekci tasks v reálném čase
             .addSnapshotListener { snapshots, _ ->
+                // Převede dokumenty z Firestore na seznam objektů Task
                 val taskList = snapshots?.toObjects(Task::class.java) ?: emptyList()
+                // Aktualizuje RecyclerView novým seznamem úkolů
                 adapter.submitList(taskList)
             }
     }
