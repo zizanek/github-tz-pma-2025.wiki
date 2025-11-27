@@ -90,3 +90,8 @@ Firestore ukládá data v hierarchii:
   - dokument (automatické ID generované Firestorem)
     - pole: title = "Nakoupit"
     - pole: completed = false
+---
+
+## Firestore - limity a omezení (free usage)
+
+https://firebase.google.com/docs/firestore/quotas
