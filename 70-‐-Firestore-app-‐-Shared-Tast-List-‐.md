@@ -38,7 +38,7 @@ Pokračujeme až když synchronizace proběhne bez chyby.
 
 https://firebase.google.com/docs/firestore/quickstart#android
 ## 2.1) Úprava Gradle
-```gradle
+```kotlin
     // Import the BoM for the Firebase platform
     implementation(platform("com.google.firebase:firebase-bom:34.6.0"))
 
