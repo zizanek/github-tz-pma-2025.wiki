@@ -318,10 +318,14 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun toggleCompleted(task: Task) {
+
+        // Vyhledá v databázi všechny dokumenty, které mají stejné title jako kliknutý úkol
         db.collection("tasks")
             .whereEqualTo("title", task.title)
             .get()
             .addOnSuccessListener { docs ->
+
+                // Pro každý nalezený dokument změní hodnotu "completed" na opačnou
                 for (doc in docs) {
                     db.collection("tasks")
                         .document(doc.id)
