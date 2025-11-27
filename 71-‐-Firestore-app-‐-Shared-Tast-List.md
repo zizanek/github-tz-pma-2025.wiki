@@ -27,13 +27,8 @@ Připojíme aplikaci k Firebase, aby se nám automaticky stáhl google-services.
 
 <img width="651" height="326" alt="image" src="https://github.com/user-attachments/assets/46408ea3-0a33-4a40-8864-5711eb3226f3" />
 
-
 Po úspěšném připojení Android Studio automaticky:
 - stáhne soubor **google-services.json** do složky `app/`,
-- upraví `build.gradle` soubory,
-- provede **Gradle Sync**.
-
-Pokračujeme až když synchronizace proběhne bez chyby.
 
 https://firebase.google.com/docs/firestore/quickstart#android
 
