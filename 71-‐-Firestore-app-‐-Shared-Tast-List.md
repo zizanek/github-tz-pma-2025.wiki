@@ -57,6 +57,20 @@ service cloud.firestore {
 }
 ```
 ## 2.2) Úprava Gradle
+
+**Projektový Gradle**
+
+```
+id("com.google.gms.google-services") version "4.4.4" apply false
+```
+
+**Modulový Gradle**
+- do části `plugins` přidáme
+```kotlin
+id("com.google.gms.google-services")
+```
+
+- do části `dependencies` přidáme
 ```kotlin
     // Import the BoM for the Firebase platform
     implementation(platform("com.google.firebase:firebase-bom:34.6.0"))
@@ -65,6 +79,8 @@ service cloud.firestore {
     // When using the BoM, you don't specify versions in Firebase library dependencies
     implementation("com.google.firebase:firebase-firestore")
 ```
+
+
 ```kotlin
 buildFeatures {
     viewBinding = true
