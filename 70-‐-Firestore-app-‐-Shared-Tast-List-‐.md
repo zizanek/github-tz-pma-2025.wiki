@@ -35,9 +35,28 @@ Po úspěšném připojení Android Studio automaticky:
 
 Pokračujeme až když synchronizace proběhne bez chyby.
 
-
 https://firebase.google.com/docs/firestore/quickstart#android
-## 2.1) Úprava Gradle
+
+## 2.1) Vytvoření databáze ve Firestore
+- Otevřeme Firebase Console (https://console.firebase.google.com/)
+- Vybereme svůj projekt.
+- Povolíme Firestore
+  - Na levém panelu klikneme na **Build > Firestore Database**
+  - Klikneme na **Create Database** a vybereme **Start in test mode** (testovací režim, povolené čtení i zápis).
+
+Pokud vybereme **Start in production mode**, bude potřeba upravit **rules**
+
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
+```
+## 2.2) Úprava Gradle
 ```kotlin
     // Import the BoM for the Firebase platform
     implementation(platform("com.google.firebase:firebase-bom:34.6.0"))
