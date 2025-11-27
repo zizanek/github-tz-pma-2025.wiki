@@ -54,6 +54,11 @@ buildFeatures {
 
 # 3) Vytvoření Layoutu (`activity_main.xml`)
 
+Vytvoříme jednoduché rozložení s následujícími prvky:
+- textové pole pro zadání úkolu,
+- tlačítko pro přidání úkolu,
+- seznam (RecyclerView) pro zobrazení úkolů.
+
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -86,8 +91,21 @@ buildFeatures {
 </LinearLayout>
 ```
 
+# 4) Datový model (`Task.kt`)
 
-```xml
+Vytvoříme jednoduchou datovou třídu (Data class), která bude představovat jeden úkol.
+
+Třída bude obsahovat pouze dva atributy:
+- `title` – text úkolu,
+- `completed` – označení, zda je úkol splněný.
+
+```kotlin
+package com.example.myapp014asharedtasklist
+
+data class Task(
+    val title: String = "",
+    val completed: Boolean = false
+)
 
 ```
 
