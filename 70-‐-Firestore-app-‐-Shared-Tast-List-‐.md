@@ -1,4 +1,4 @@
-# 01) Vytvoření Firebase projektu
+# 1) Vytvoření Firebase projektu
 
 Přihlásíme se ke Google účtu.
 
@@ -14,7 +14,7 @@ V dalším kroku můžeme přidat možnosti Google Analytics - ale pro naše ú�
 
 Pokračujeme až k tlačítku Create project - projekt se následně chvíli připravuje.
 
-# 02) Propojení Android Studia s Firebase projektem
+# 2) Propojení Android Studia s Firebase projektem
 
 Připojíme aplikaci k Firebase, aby se nám automaticky stáhl google-services.json a upravil Gradle.
 
@@ -37,4 +37,17 @@ Pokračujeme až když synchronizace proběhne bez chyby.
 
 
 https://firebase.google.com/docs/firestore/quickstart#android
+## 2.1) Úprava Gradle
+```gradle
+    // Import the BoM for the Firebase platform
+    implementation(platform("com.google.firebase:firebase-bom:34.6.0"))
 
+    // Declare the dependency for the Cloud Firestore library
+    // When using the BoM, you don't specify versions in Firebase library dependencies
+    implementation("com.google.firebase:firebase-firestore")
+```
+```kotlin
+buildFeatures {
+    viewBinding = true
+}
+```
