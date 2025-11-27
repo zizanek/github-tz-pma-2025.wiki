@@ -95,3 +95,80 @@ Firestore ukládá data v hierarchii:
 ## Firestore - limity a omezení (free usage)
 
 https://firebase.google.com/docs/firestore/quotas
+
+---
+---
+
+# SQL vs NoSQL – výhody a nevýhody
+
+## Co je SQL databáze?
+SQL databáze (např. MySQL, PostgreSQL, Oracle) používají **relační model**:
+
+- data jsou uložená v **tabulkách**
+- tabulky mají **sloupce s typy**
+- řádky reprezentují jednotlivé záznamy
+- mezi tabulkami existují **relace** (1:N, M:N)
+- používá se dotazovací jazyk **SQL**
+
+SQL = strukturovaná, striktní a velmi dobře normalizovaná data.
+
+---
+
+## Co je NoSQL databáze?
+NoSQL databáze nepoužívají tradiční tabulkový model.  
+Místo toho mohou být:
+
+- dokumentové (např. Firestore, MongoDB)  
+- key-value (např. Redis)  
+- grafové (Neo4j)  
+- wide-column (Cassandra, BigTable)
+
+NoSQL = flexibilnější struktura, méně striktní schéma.
+
+
+## Firestore patří do **Document-based NoSQL database**
+Ukládá data jako:
+**kolekce** → **dokumenty** → **pole**
+
+Každý dokument je JSON-like objekt s volnou strukturou.
+
+---
+
+## Výhody NoSQL (obecně)
+
+### **Flexibilní struktura**
+- nemusíme definovat schéma předem  
+- dokument může mít libovolná pole  
+- ideální pro rychvý vývoj / prototypy
+
+### **Snadná práce s hierarchií**
+Data se přirozeně ukládají jako:
+`users/{userId}/tasks/{taskId}`
+
+### **Velmi dobrá škálovatelnost**
+- horizontální škálování  
+- ideální pro velké systémy
+
+### **Rychlý vývoj**
+Proto je NoSQL oblíbené v mobilních a webových aplikacích.
+
+### **Lepší práce s ne-strukturovanými daty**
+JSON, pole, mapy, objekty.
+
+---
+## Nevýhody NoSQL
+
+### **Nejsou zde JOIN operace**
+
+### Menší kontrola nad konzistencí dat
+
+### Dotazování má omezení
+
+### Nutnost denormalizace
+V NoSQL se často ukládají data vícekrát, aby se snáze četla.
+
+
+
+ 
+
+  
