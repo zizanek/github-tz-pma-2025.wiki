@@ -151,6 +151,11 @@ Vytvoříme soubor `app/src/main/res/layout/item_task.xml`
 ```
 
 ## 5.2) Vytvoření adapteru (`TaskAdapter.kt`)
+Adapter bude mít dvě callback funkce:
+- `onChecked(task)` – když student klikne na checkbox
+- `onDelete(task)` – když klikne na smazání úkolu
+
+Tyto akce později napojíme na Firestore.
 
 ```kotlin
 package com.example.myapp014asharedtasklist
@@ -200,10 +205,99 @@ class TaskAdapter(
 }
 ```
 
+# 6) Propojení RecyclerView a Firestore v MainActivity
+Nyní připravíme `MainActivity.kt`, kde:
+- inicializujeme ViewBinding,
+- vytvoříme adapter a nastavíme ho do RecyclerView,
+- připojíme se na Firestore,
+- zapneme realtime posluchač změn (READ),
+- implementujeme přidání úkolu (CREATE),
+- implementujeme změnu stavu (UPDATE),
+- implementujeme mazání (DELETE).
 
 
-```xml
+```kotlin
+package com.example.myapp014asharedtasklist
 
+import android.os.Bundle
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import com.example.myapp014asharedtasklist.databinding.ActivityMainBinding
+import com.google.firebase.firestore.FirebaseFirestore
+
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityMainBinding
+    private val db = FirebaseFirestore.getInstance()
+
+    private lateinit var adapter: TaskAdapter
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        // Nastavení adapteru
+        adapter = TaskAdapter(
+            tasks = emptyList(),
+            onChecked = { task -> toggleCompleted(task) },
+            onDelete = { task -> deleteTask(task) }
+        )
+
+        binding.recyclerViewTasks.adapter = adapter
+
+        // Přidání úkolu
+        binding.buttonAdd.setOnClickListener {
+            val title = binding.inputTask.text.toString()
+            if (title.isNotEmpty()) {
+                addTask(title)
+                binding.inputTask.text.clear()
+            }
+        }
+
+        // Realtime sledování Firestore
+        listenForTasks()
+    }
+
+    private fun addTask(title: String) {
+        val task = Task(title = title, completed = false)
+        db.collection("tasks").add(task)
+    }
+
+    private fun toggleCompleted(task: Task) {
+        db.collection("tasks")
+            .whereEqualTo("title", task.title)
+            .get()
+            .addOnSuccessListener { docs ->
+                for (doc in docs) {
+                    db.collection("tasks")
+                        .document(doc.id)
+                        .update("completed", !task.completed)
+                }
+            }
+    }
+
+    private fun deleteTask(task: Task) {
+        db.collection("tasks")
+            .whereEqualTo("title", task.title)
+            .get()
+            .addOnSuccessListener { docs ->
+                for (doc in docs) {
+                    db.collection("tasks").document(doc.id).delete()
+                }
+            }
+    }
+
+    private fun listenForTasks() {
+        db.collection("tasks")
+            .addSnapshotListener { snapshots, _ ->
+                val taskList = snapshots?.toObjects(Task::class.java) ?: emptyList()
+                adapter.submitList(taskList)
+            }
+    }
+}
 ```
 
 
