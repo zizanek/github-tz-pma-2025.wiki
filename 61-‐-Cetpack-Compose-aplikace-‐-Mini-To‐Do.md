@@ -250,7 +250,7 @@ fun ToDoScreen(modifier: Modifier = Modifier) {
 ---
 ## 6. Použití vizuálního prvku `Card`
 
-- Použijeme **`Card`** - vizuální prvek z Material Designu, který slouží k zobrazení obsahu v odděleném boxu s pozadím, stínem a zaoblenými rohy.
+- Použijeme **`Card`** - vizuální prvek z Material Designu, který slouží k zobrazení obsahu v odděleném boxu s pozadím a zaoblenými rohy.
 
 - Úprava v části `LazyColumn`
 - Tuto část:
@@ -276,11 +276,73 @@ items(tasks) { task ->
 
 
 ---
+## 7. Označení úkolu jako hotového
+- Místo prostého Stringu vytvoříme **datový model**.
+
+- Do souboru `TodoScreen.kt` přidáme nahoru:
+```kotlin
+data class TodoItem(
+    val title: String,
+    val isDone: Boolean = false
+)
+```
+
+
+- Upravíme seznam: 
+```kotlin
+val tasks = remember { mutableStateListOf<TodoItem>() }
+```
+
+- Upravíme přidávání nového úkolu:
+```kotlin
+tasks.add(TodoItem(title = text))
+```
+
+- Upravíme vykreslení Card:
+```kotlin
+items(tasks) { task ->
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable {
+                // po kliknutí toggle isDone
+                val index = tasks.indexOf(task)
+                tasks[index] = task.copy(isDone = !task.isDone)
+            }
+    ) {
+        Text(
+            text = task.title,
+            modifier = Modifier.padding(16.dp),
+            textDecoration = if (task.isDone) {
+                TextDecoration.LineThrough
+            } else {
+                TextDecoration.None
+            }
+        )
+    }
+}
+```
+
+
+---
 
 ```kotlin
 
 ```
 
+
+---
+
+```kotlin
+
+```
+
+
+---
+
+```kotlin
+
+```
 
 
 ---
