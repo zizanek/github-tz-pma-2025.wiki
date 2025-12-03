@@ -6,3 +6,5 @@ Cílem je během jedné hodiny vytvořit jednoduchou, ale hezky vypadající apl
 Aplikace poběží jen v paměti (žádná databáze) – soustředíme se na **Compose layout a práci se stavem**.
 
 ----
+
+## 1. Vytvoření Compose projektu
