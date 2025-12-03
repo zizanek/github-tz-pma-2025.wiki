@@ -81,15 +81,171 @@ Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
 }
 ```
 
+---
+
+## 4. Zobrazení `TextField` + `Button` v jednom řádku
+
+Zobrazíme textové pole a vedle něj tlačítko. Zatím bez logiky pro ukládání.
+
+```kotlin
+@Composable
+fun ToDoScreen(modifier: Modifier = Modifier) {
+    /*Text("TO-DO SCREEN",
+        modifier = modifier
+    )*/
+
+    // 1) Stav pro textové pole
+    var text by remember { mutableStateOf("") }
+
+    Column(
+        modifier = modifier.padding(16.dp)
+    ) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            TextField(
+                value = text,
+                onValueChange = { text = it },
+                label = { Text("Nový úkol") },
+                modifier = Modifier.weight(1f)
+            )
+
+            Button(onClick = { /* zatím nic */ }) {
+                Text("+")
+            }
+        }
+    }
+}
+```
+
+**Vysvětlení:**
+```kotlin
+var text by remember { mutableStateOf("") }
+```
+- Ukládá aktuální text z TextFieldu.
+- Tímto řádkem se nastaví základní Compose stav.
+
+```kotlin
+Column
+```
+- Uspořádání prvků pod sebou.
+
+
+```kotlin
+Row
+```
+- TextField vlevo, tlačítko vpravo.
+
+```kotlin
+Modifier.weight(1f)
+```
+- TextField se natáhne do šířky → tlačítko jen zabere místo podle textu.
+
 
 ---
-```kotlin
 
+## 5. Přidáme jednoduchý seznam úkolů
+
+Upravíme soubor `TodoScreen.kt`
+
+- Reaktivní seznam.
+- Když do něj něco přidááme, tak se UI hned překreslí.
+```kotlin
+// Stav seznamu úkolů
+val tasks = remember { mutableStateListOf<String>() }
+```
+
+- Úprava akcí pro tlačítko.
+```kotlin
+            Button(
+                onClick = {
+                    if (text.isNotBlank()) {
+                        tasks.add(text)
+                        text = ""  // vymazat pole
+                    }
+                }
+            ) {
+                Text("+")
+            }
 ```
 
 
+- `Spacer` - Prázdné místo mezi částmi UI.
+- `LazyColumn` - Efektivní seznam (Compose alternativa k RecyclerView).
+- `items(tasks)` - Funkce pro vykreslení každé položky seznamu.
+```kotlin
+        Spacer(modifier = Modifier.height(16.dp))        
+
+        // ----- Seznam úkolů -----
+        LazyColumn(
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            items(tasks) { task ->
+                Text(task)
+            }
+        }
+``` 
+
+**Celý aktuální kód:**
+```kotlin
+@Composable
+fun ToDoScreen(modifier: Modifier = Modifier) {
+    /*Text("TO-DO SCREEN",
+        modifier = modifier
+    )*/
+
+    // Stav pro textové pole
+    var text by remember { mutableStateOf("") }
+
+    // Stav seznamu úkolů
+    val tasks = remember { mutableStateListOf<String>() }
+
+    Column(
+        modifier = modifier.padding(16.dp)
+    ) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            TextField(
+                value = text,
+                onValueChange = { text = it },
+                label = { Text("Nový úkol") },
+                modifier = Modifier.weight(1f)
+            )
+
+            Button(
+                onClick = {
+                    if (text.isNotBlank()) {
+                        tasks.add(text)
+                        text = ""  // vymazat pole
+                    }
+                }
+            ) {
+                Text("+")
+            }
+        }
+
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+
+        // ----- Seznam úkolů -----
+        LazyColumn(
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            items(tasks) { task ->
+                Text(task)
+            }
+        }
+
+    }
+}
+```
+
+
+
 ---
+
 ```kotlin
 
 ```
-
