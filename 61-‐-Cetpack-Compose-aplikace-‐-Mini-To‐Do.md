@@ -449,22 +449,95 @@ Card(
 }
 ```
 
-
----
-
-```kotlin
-
-```
-
-
----
 **Celý aktuální kód:**
 
 <details>
   <summary>Zdrojový kód</summary>
 
 ```kotlin
+data class TodoItem(
+    val title: String,
+    val isDone: Boolean = false
+)
+@Composable
+fun ToDoScreen(modifier: Modifier = Modifier) {
+    /*Text("TO-DO SCREEN",
+        modifier = modifier
+    )*/
 
+    // Stav pro textové pole
+    var text by remember { mutableStateOf("") }
+
+    // Stav seznamu úkolů
+    //val tasks = remember { mutableStateListOf<String>() }
+    val tasks = remember { mutableStateListOf<TodoItem>() }
+
+    Column(
+        modifier = modifier.padding(16.dp)
+    ) {
+        // ----- Řádek s TextField + tlačítkem -----
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            TextField(
+                value = text,
+                onValueChange = { text = it },
+                label = { Text("Nový úkol") },
+                modifier = Modifier.weight(1f)
+            )
+
+            Button(
+                onClick = {
+                    if (text.isNotBlank()) {
+                        tasks.add(TodoItem(title = text))
+                        text = ""  // vymazat pole
+                    }
+                }
+            ) {
+                Text("+")
+            }
+        }
+
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+
+        // ----- Seznam úkolů -----
+        LazyColumn(
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            items(tasks) { task ->
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable {
+                            val index = tasks.indexOf(task)
+                            tasks[index] = task.copy(isDone = !task.isDone)
+                        }
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .padding(16.dp)
+                            .fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text(
+                            text = task.title,
+                            textDecoration = if (task.isDone) TextDecoration.LineThrough else TextDecoration.None
+                        )
+
+                        TextButton(onClick = {
+                            tasks.remove(task)
+                        }) {
+                            Text("Smazat")
+                        }
+                    }
+                }
+            }
+        }
+
+    }
+}
 ```
 </details>
 
