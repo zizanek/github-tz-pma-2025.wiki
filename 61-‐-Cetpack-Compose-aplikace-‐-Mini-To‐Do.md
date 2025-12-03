@@ -185,6 +185,10 @@ val tasks = remember { mutableStateListOf<String>() }
             }
         }
 ``` 
+V tuto chvíli můžeme vyzkoušet, že funguje "přidávání" úkolů. 
+- Když něco napíšeme, tak se text uloží do `tasks`. 
+- `LazyColumn` ho zobrazí jako obyčejný textový řádek.
+- **UI se překreslí automaticky, protože je to "vlastnost" Compose přístupu = Compose automaticky překreslí tu část UI, která používá data, jež se právě změnila — my jen zajistíme změnu stavu a o zbytek se postará systém.
 
 **Celý aktuální kód:**
 ```kotlin
@@ -203,6 +207,7 @@ fun ToDoScreen(modifier: Modifier = Modifier) {
     Column(
         modifier = modifier.padding(16.dp)
     ) {
+         // ----- Řádek s TextField + tlačítkem -----
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
@@ -242,6 +247,34 @@ fun ToDoScreen(modifier: Modifier = Modifier) {
 }
 ```
 
+---
+## 6. Přidáme jednoduchý seznam úkolů
+
+```kotlin
+
+```
+
+
+---
+
+```kotlin
+
+```
+
+
+---
+
+```kotlin
+
+```
+
+
+
+---
+
+```kotlin
+
+```
 
 
 ---
