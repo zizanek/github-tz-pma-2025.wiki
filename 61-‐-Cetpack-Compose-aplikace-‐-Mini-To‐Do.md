@@ -415,9 +415,38 @@ fun ToDoScreen(modifier: Modifier = Modifier) {
 </details>
 
 ---
+## 8. Mazání úkolů
+
+- Přidáme pomocí `Row` možnost **smazat úkol**. Vlevo bude text, vpravo tlačítko.
+- V aktuální kódu najdeme blok s `Card` a nahradíme ho tímto kódem:
 
 ```kotlin
+Card(
+    modifier = Modifier
+        .fillMaxWidth()
+        .clickable {
+            val index = tasks.indexOf(task)
+            tasks[index] = task.copy(isDone = !task.isDone)
+        }
+) {
+    Row(
+        modifier = Modifier
+            .padding(16.dp)
+            .fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Text(
+            text = task.title,
+            textDecoration = if (task.isDone) TextDecoration.LineThrough else TextDecoration.None
+        )
 
+        TextButton(onClick = {
+            tasks.remove(task)
+        }) {
+            Text("Smazat")
+        }
+    }
+}
 ```
 
 
@@ -429,11 +458,15 @@ fun ToDoScreen(modifier: Modifier = Modifier) {
 
 
 ---
+**Celý aktuální kód:**
+
+<details>
+  <summary>Zdrojový kód</summary>
 
 ```kotlin
 
 ```
-
+</details>
 
 ---
 
