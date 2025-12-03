@@ -323,11 +323,86 @@ items(tasks) { task ->
 }
 ```
 
+**Nyní funguje označení úkolu jako hotového - hotový úkol se přeškrtne.**
 
----
-
+**Celý aktuální kód:**
 ```kotlin
+data class TodoItem(
+    val title: String,
+    val isDone: Boolean = false
+)
+@Composable
+fun ToDoScreen(modifier: Modifier = Modifier) {
+    /*Text("TO-DO SCREEN",
+        modifier = modifier
+    )*/
 
+    // Stav pro textové pole
+    var text by remember { mutableStateOf("") }
+
+    // Stav seznamu úkolů
+    //val tasks = remember { mutableStateListOf<String>() }
+    val tasks = remember { mutableStateListOf<TodoItem>() }
+
+    Column(
+        modifier = modifier.padding(16.dp)
+    ) {
+        // ----- Řádek s TextField + tlačítkem -----
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            TextField(
+                value = text,
+                onValueChange = { text = it },
+                label = { Text("Nový úkol") },
+                modifier = Modifier.weight(1f)
+            )
+
+            Button(
+                onClick = {
+                    if (text.isNotBlank()) {
+                        tasks.add(TodoItem(title = text))
+                        text = ""  // vymazat pole
+                    }
+                }
+            ) {
+                Text("+")
+            }
+        }
+
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+
+        // ----- Seznam úkolů -----
+        LazyColumn(
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            items(tasks) { task ->
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable {
+                            // po kliknutí toggle isDone
+                            val index = tasks.indexOf(task)
+                            tasks[index] = task.copy(isDone = !task.isDone)
+                        }
+                ) {
+                    Text(
+                        text = task.title,
+                        modifier = Modifier.padding(16.dp),
+                        textDecoration = if (task.isDone) {
+                            TextDecoration.LineThrough
+                        } else {
+                            TextDecoration.None
+                        }
+                    )
+                }
+            }
+        }
+
+    }
+}
 ```
 
 
