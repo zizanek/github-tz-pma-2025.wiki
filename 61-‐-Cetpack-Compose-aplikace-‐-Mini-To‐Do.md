@@ -191,6 +191,9 @@ V tuto chvíli můžeme vyzkoušet, že funguje "přidávání" úkolů.
 - **UI se překreslí automaticky, protože je to "vlastnost" Compose přístupu = Compose automaticky překreslí tu část UI, která používá data, jež se právě změnila — my jen zajistíme změnu stavu a o zbytek se postará systém.
 
 **Celý aktuální kód:**
+<details>
+  <summary>Zdrojový kód</summary>
+
 ```kotlin
 @Composable
 fun ToDoScreen(modifier: Modifier = Modifier) {
@@ -246,6 +249,7 @@ fun ToDoScreen(modifier: Modifier = Modifier) {
     }
 }
 ```
+</details>
 
 ---
 ## 6. Použití vizuálního prvku `Card`
