@@ -55,18 +55,29 @@ fun ToDoScreen() {
 }
 ```
 
-Nyní můžeme zkusit aplikaci spustit. Měl by se zobrazit text "TO-DO SCREEN".
+Nyní můžeme zkusit aplikaci spustit. Měl by se zobrazit text "TO-DO SCREEN". V emulátoru (PIXEL 4)se nám text zobrazí přes horní lištu (STATUS BAR). Na reálném telefonu by se text měl zobrazit těsně pod horní lištou.
 
----
 
+Můžeme udělat úpravy následující úpravy v `TodoScreen()`, aby uměla přijmout modifier:
 ```kotlin
-
+@Composable
+fun TodoScreen(modifier: Modifier = Modifier) {
+    Text(
+        text = "Todo Screen",
+        modifier = modifier
+    )
+}
 ```
 
----
+V `MainActivity.kt` upravíme kód, tak abychom předávali **padding**
+
 
 ```kotlin
-
+Scaffold(
+    modifier = Modifier.fillMaxSize()
+) { innerPadding ->
+    TodoScreen(modifier = Modifier.padding(innerPadding))
+}
 ```
 
 
