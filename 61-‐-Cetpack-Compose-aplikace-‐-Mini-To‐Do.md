@@ -55,7 +55,7 @@ fun ToDoScreen() {
 }
 ```
 
-Nyní můžeme zkusit aplikaci spustit.
+Nyní můžeme zkusit aplikaci spustit. Měl by se zobrazit text "TO-DO SCREEN".
 
 ---
 
