@@ -19,13 +19,13 @@ MyApp006JetpackComposeMiniToDo
 - Minimum SDK např. API 24+.
 - Dokončíme průvodce.
 
-Android Studio nám vytvoří základ s funkcí `setContent { ... }` a ukázkovou @Composable funkcí `Greeting`.
+Android Studio nám vytvoří základ s funkcí `setContent { ... }` a ukázkovou `@Composable` funkcí `Greeting`.
 
 ---
 
 ## 2. "Úklid" startovací šablony
 
-V souboru `MainActivity.kt` si necháme jen to, co potřebujeme. Přidáme volání funkce `ToDoScreen()`
+V souboru `MainActivity.kt` si necháme jen to, co potřebujeme. Přidáme volání vlastní composable funkce `ToDoScreen()`
 
 ```kotlin
 class MainActivity : ComponentActivity() {
@@ -43,26 +43,41 @@ class MainActivity : ComponentActivity() {
 }
 ```
 
+## 3. Vytvoření souboru `TodoScreen.kt`
+
+- Vytvoříme soubor s názvem `TodoScreen.kt` (`New` → `Kotlin Class/File` → `File`)
+ 
+
 ```kotlin
-package com.example.minitodocompose
-
-import android.os.Bundle
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-
-class MainActivity : ComponentActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContent {
-            MaterialTheme {
-                Surface {
-                    TodoScreen()
-                }
-            }
-        }
-    }
+@Composable
+fun ToDoScreen() {
+    Text("TODO SCREEN")
 }
+```
 
+Nyní můžeme zkusit aplikaci spustit.
+
+---
+
+```kotlin
+
+```
+
+---
+
+```kotlin
+
+```
+
+
+---
+```kotlin
+
+```
+
+
+---
+```kotlin
+
+```
 
