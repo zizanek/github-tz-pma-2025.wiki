@@ -73,10 +73,11 @@ V `MainActivity.kt` upravíme kód, tak abychom předávali **padding**
 
 
 ```kotlin
-Scaffold(
-    modifier = Modifier.fillMaxSize()
-) { innerPadding ->
-    TodoScreen(modifier = Modifier.padding(innerPadding))
+Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+   ToDoScreen(modifier = Modifier
+       .padding(innerPadding) // systémový padding (status bar apod.)
+       .padding(16.dp) // náš vlastní padding navíc
+   )
 }
 ```
 
