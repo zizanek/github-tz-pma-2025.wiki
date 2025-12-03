@@ -326,6 +326,10 @@ items(tasks) { task ->
 **Nyní funguje označení úkolu jako hotového - hotový úkol se přeškrtne.**
 
 **Celý aktuální kód:**
+
+<details>
+  <summary>Zdrojový kód</summary>
+
 ```kotlin
 data class TodoItem(
     val title: String,
@@ -404,7 +408,7 @@ fun ToDoScreen(modifier: Modifier = Modifier) {
     }
 }
 ```
-
+</details>
 
 ---
 
