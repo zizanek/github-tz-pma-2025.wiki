@@ -248,17 +248,30 @@ fun ToDoScreen(modifier: Modifier = Modifier) {
 ```
 
 ---
-## 6. Přidáme jednoduchý seznam úkolů
+## 6. Použití vizuálního prvku `Card`
 
+- Použijeme **`Card`** - vizuální prvek z Material Designu, který slouží k zobrazení obsahu v odděleném boxu s pozadím, stínem a zaoblenými rohy.
+
+- Úprava v části `LazyColumn`
+- Tuto část:
 ```kotlin
-
+items(tasks) { task ->
+    Text(task)
+}
 ```
 
-
----
-
+- Nahradíme tímto kódem:
 ```kotlin
-
+items(tasks) { task ->
+    Card(
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Text(
+            text = task,
+            modifier = Modifier.padding(16.dp)
+        )
+    }
+}
 ```
 
 
