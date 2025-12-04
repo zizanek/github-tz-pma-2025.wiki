@@ -82,5 +82,9 @@ button.setOnClickListener {
 - Snazší testování a údržba
 - Kompatibilita s existujícími View komponentami
 
+---
 
+## Souhrn:
+- Jetpack Compose staví uživatelské rozhraní deklarativně — vývojář pouze popíše, jak má UI vypadat podle aktuálních dat, a při změně dat se rozhraní automaticky překreslí.
+- Tradiční Android (XML + findViewById) je imperativní, kde se nejprve vytvoří layout a poté se musí jednotlivé prvky ručně aktualizovat příkazy typu „změnit text“, „skrýt tlačítko“ nebo „aktualizovat seznam“, tedy vývojář systému říká co a kdy má udělat.
 
