@@ -1,9 +1,18 @@
 Cílem je během jedné hodiny vytvořit jednoduchou, ale hezky vypadající aplikaci v Jetpack Compose, která umí:
 - zobrazit seznam úkolů,
 - přidávat nové úkoly,
-- označit úkol jako splněný.
+- označit úkol jako splněný,
+- mazání úkolů.
 
 Aplikace poběží jen v paměti (žádná databáze) – soustředíme se na **Compose layout a práci se stavem**.
+
+**Návazné úkoly**
+- přidat ikonku "koše" místo textu "Smazat",
+- přidat confirm dialog,
+- změnit barvu úkolu podle stavu (např. zelená → hotový, jiná barva → nehotový),
+- vymazat všechny hotové úkoly,
+- na vhodném místě zobrazit status (např. 3 úkoly celkem, 1 splněný).
+ 
 
 ----
 
