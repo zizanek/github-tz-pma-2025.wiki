@@ -101,22 +101,29 @@ private fun showNotification(title: String, message: String) {
 }
 ---
 
-a do `onCreate()` přidáme
-
+a přidáme do `onCreate()` přidáme volání funkce
 ```kotlin
-if (Build.VERSION.SDK_INT >= 33) {
-    if (ActivityCompat.checkSelfPermission(
-            this,
-            android.Manifest.permission.POST_NOTIFICATIONS
-        ) != PackageManager.PERMISSION_GRANTED
-    ) {
-        ActivityCompat.requestPermissions(
-            this,
-            arrayOf(android.Manifest.permission.POST_NOTIFICATIONS),
-            1001
-        )
+requestNotificationPermission()
+```
+
+A funkci `requestNotificationPermission()` vytvoříme na konci souboru:
+- Tato funkce žádá uživatele o povolení zobrazovat notifikace, pokud to jeho zařízení vyžaduje.
+```kotlin
+private fun requestNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= 33) {
+            if (ActivityCompat.checkSelfPermission(
+                    this,
+                    android.Manifest.permission.POST_NOTIFICATIONS
+                ) != PackageManager.PERMISSION_GRANTED
+            ) {
+                ActivityCompat.requestPermissions(
+                    this,
+                    arrayOf(android.Manifest.permission.POST_NOTIFICATIONS),
+                    1001
+                )
+            }
+        }
     }
-}
 ```
 
 ## 7.3) Volání notifikace přímo v `listenForTasks()`
