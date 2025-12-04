@@ -6,10 +6,12 @@ Cílem je během jedné hodiny vytvořit jednoduchou, ale hezky vypadající apl
 
 Aplikace poběží jen v paměti (žádná databáze) – soustředíme se na **Compose layout a práci se stavem**.
 
-**Návazné úkoly**
+**Návazné úkoly - povinné**
 - přidat ikonku "koše" místo textu "Smazat",
 - přidat confirm dialog,
 - změnit barvu úkolu podle stavu (např. zelená → hotový, jiná barva → nehotový),
+
+**Návazné úkoly - doporučené**
 - vymazat všechny hotové úkoly,
 - na vhodném místě zobrazit status (např. 3 úkoly celkem, 1 splněný).
  
