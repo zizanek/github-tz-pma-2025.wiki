@@ -99,6 +99,7 @@ private fun showNotification(title: String, message: String) {
         notify(System.currentTimeMillis().toInt(), builder.build())
     }
 }
+```
 ---
 
 a přidáme do `onCreate()` přidáme volání funkce
