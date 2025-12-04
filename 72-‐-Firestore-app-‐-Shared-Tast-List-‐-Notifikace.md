@@ -109,6 +109,13 @@ requestNotificationPermission()
 
 A funkci `requestNotificationPermission()` vytvoříme na konci souboru:
 - Tato funkce žádá uživatele o povolení zobrazovat notifikace, pokud to jeho zařízení vyžaduje.
+- Od Androidu 13 (API 33) musí aplikace požádat o povolení pro notifikace, stejně jako o kameru nebo mikrofon.
+- Starší Androidy (API 32 a méně) povolení nepotřebují.
+- Tato funkce:
+  - zkontroluje verzi Androidu, 
+  - ověří, zda povolení už není uděleno, 
+  - pokud chybí → zobrazí systémový dialog („Povolit této aplikaci zobrazovat oznámení?“)
+
 ```kotlin
 private fun requestNotificationPermission() {
         if (Build.VERSION.SDK_INT >= 33) {
