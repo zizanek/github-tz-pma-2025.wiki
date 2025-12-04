@@ -56,7 +56,7 @@ class MainActivity : ComponentActivity() {
 
 ## 3. Vytvoření souboru `ToDoScreen.kt`
 
-- Vytvoříme soubor s názvem `TodoScreen.kt` (`New` → `Kotlin Class/File` → `File`)
+- Vytvoříme soubor s názvem `ToDoScreen.kt` (`New` → `Kotlin Class/File` → `File`)
  
 
 ```kotlin
