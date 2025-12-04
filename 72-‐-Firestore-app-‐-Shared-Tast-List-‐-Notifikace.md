@@ -61,7 +61,63 @@ createNotificationChannel()
     }
 ```
 
+Pokud následující řádek
+
+`notify(System.currentTimeMillis().toInt(), builder.build())`
+
+identifikuje varování typu
+
+_Call requires permission which may be rejected by user: code should explicitly check to see if permission is available (with checkPermission) or explicitly handle a potential `SecurityExceptio`_
+
+**je nutné přidat do Manifestu následující řádek:**
+```xml
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+```
+
+A je nyní potřeba i upravit i funkce `showNotification` na tuto variantu
+```kotlin
+private fun showNotification(title: String, message: String) {
+
+    // Kontrola povolení pro notifikace (API 33+)
+    if (Build.VERSION.SDK_INT >= 33) {
+        if (ActivityCompat.checkSelfPermission(
+                this,
+                android.Manifest.permission.POST_NOTIFICATIONS
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
+            return  // povolení není -> notifikaci nezobrazíme
+        }
+    }
+
+    val builder = NotificationCompat.Builder(this, "tasks_channel")
+        .setSmallIcon(R.drawable.ic_launcher_foreground)
+        .setContentTitle(title)
+        .setContentText(message)
+        .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+
+    with(NotificationManagerCompat.from(this)) {
+        notify(System.currentTimeMillis().toInt(), builder.build())
+    }
+}
 ---
+
+a do `onCreate()` přidáme
+
+```kotlin
+if (Build.VERSION.SDK_INT >= 33) {
+    if (ActivityCompat.checkSelfPermission(
+            this,
+            android.Manifest.permission.POST_NOTIFICATIONS
+        ) != PackageManager.PERMISSION_GRANTED
+    ) {
+        ActivityCompat.requestPermissions(
+            this,
+            arrayOf(android.Manifest.permission.POST_NOTIFICATIONS),
+            1001
+        )
+    }
+}
+```
 
 ## 7.3) Volání notifikace přímo v `listenForTasks()`
 
