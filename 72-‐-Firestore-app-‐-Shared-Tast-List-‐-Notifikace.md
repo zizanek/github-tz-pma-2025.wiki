@@ -17,6 +17,24 @@ private fun createNotificationChannel() {
     manager.createNotificationChannel(channel)
 }
 ```
+**Tato upravené verze funkce `createNotificationChannel()` funguje i na API 24**
+```kotlin
+private fun createNotificationChannel() {
+
+    // NotificationChannel existuje až od Androidu O (API 26)
+    if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+
+        val channel = NotificationChannel(
+            "tasks_channel",
+            "Task Notifications",
+            NotificationManager.IMPORTANCE_DEFAULT
+        )
+
+        val manager = getSystemService(NotificationManager::class.java)
+        manager.createNotificationChannel(channel)
+    }
+}
+```
 
 V `onCreate()` přidáme:
 
@@ -29,16 +47,18 @@ createNotificationChannel()
 
 
 ```kotlin
-private fun showNotification(title: String, message: String) {
-    val builder = NotificationCompat.Builder(this, "tasks_channel")
-        .setSmallIcon(R.drawable.ic_notification) // dáš vlastní ikonu
-        .setContentTitle(title)
-        .setContentText(message)
-        .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+   private fun showNotification(title: String, message: String) {
 
-    val manager = NotificationManagerCompat.from(this)
-    manager.notify(System.currentTimeMillis().toInt(), builder.build())
-}
+        val builder = NotificationCompat.Builder(this, "tasks_channel")
+            .setSmallIcon(R.drawable.ic_launcher_foreground)  // můžeš dát i vlastní ikonu
+            .setContentTitle(title)
+            .setContentText(message)
+            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+
+        with(NotificationManagerCompat.from(this)) {
+            notify(System.currentTimeMillis().toInt(), builder.build())
+        }
+    }
 ```
 
 ---
