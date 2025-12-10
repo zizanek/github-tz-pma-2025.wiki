@@ -77,7 +77,7 @@ prefs[UserPreferencesKeys.FONT_SIZE] = 18
 ---
 ## 4) Soubor `UserPreferencesRepository.kt`
 
-`UserPreferencesRepository.kt` je třída, která má na starosti veškerou komunikaci s DataStore.
+`UserPreferencesRepository.kt` je třída, která má na starosti veškerou komunikaci s DataStore. Třída „repozitáře“ zajišťuje, že DataStore používáme správně, bezpečně a přehledně.
 
 UI (Activity nebo ViewModel) s DataStore přímo nepracuje — vše řeší tato třída.
 
