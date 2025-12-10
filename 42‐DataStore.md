@@ -154,5 +154,167 @@ Krátké vysvětlení:
 
 
 ---
+
+## 5) Layout `activity_main.xml`
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView 
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <!-- DARK MODE -->
+        <Switch
+            android:id="@+id/switchDarkMode"
+            android:text="Dark mode"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+
+        <!-- USERNAME -->
+        <EditText
+            android:id="@+id/editUsername"
+            android:hint="Zadej jméno"
+            android:layout_marginTop="24dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <Button
+            android:id="@+id/buttonSaveUsername"
+            android:text="Uložit jméno"
+            android:layout_marginTop="8dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+
+        <!-- FONT SIZE -->
+        <TextView
+            android:id="@+id/textFontSizeValue"
+            android:text="Velikost: 16"
+            android:textSize="16sp"
+            android:layout_marginTop="24dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <SeekBar
+            android:id="@+id/seekFontSize"
+            android:max="30"
+            android:progress="16"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+    </LinearLayout>
+
+</ScrollView>
+
+```
+
+## 6) Kód pro `MainActivity.kt`
+
+`MainActivity.kt` je místo, kde se propojí **UI aplikace** s daty uloženými v DataStore.
+
+Co se zde děje:
+1) Pozoruje hodnoty z DataStore přes Flow
+  - změna v DataStore = okamžitá změna v UI
+2) Reaguje na akce uživatele
+  - kliknutí, psaní, posouvání
+3) Předává změny do UserPreferencesRepository
+  - aby se správně uložily
+
 ```kotlin
+
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import com.example.myapp015adatastore.databinding.ActivityMainBinding
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
+
+
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityMainBinding
+    private lateinit var repo: UserPreferencesRepository
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        repo = UserPreferencesRepository(this)
+
+        // ---------------------------------------
+        // SLEDOVÁNÍ HODNOT (Flow → UI)
+        // ---------------------------------------
+
+        // 1) Dark mode
+        lifecycleScope.launch {
+            repo.darkModeFlow.collectLatest { value ->
+                binding.switchDarkMode.isChecked = value
+            }
+        }
+
+        // 2) Username
+        lifecycleScope.launch {
+            repo.usernameFlow.collectLatest { value ->
+                binding.editUsername.setText(value)
+            }
+        }
+
+        // 3) Font size
+        lifecycleScope.launch {
+            repo.fontSizeFlow.collectLatest { value ->
+                binding.seekFontSize.progress = value
+                binding.textFontSizeValue.text = "Velikost: $value"
+            }
+        }
+
+
+        // ---------------------------------------
+        // REAKCE NA UI A ULOŽENÍ DO DATASTORE
+        // ---------------------------------------
+
+        // 1) Přepnutí dark mode
+        binding.switchDarkMode.setOnCheckedChangeListener { _, isChecked ->
+            lifecycleScope.launch {
+                repo.setDarkMode(isChecked)
+            }
+        }
+
+        // 2) Uložení username po kliknutí na tlačítko
+        binding.buttonSaveUsername.setOnClickListener {
+            val name = binding.editUsername.text.toString()
+            lifecycleScope.launch {
+                repo.setUsername(name)
+            }
+        }
+
+        // 3) Změna velikosti fontu
+        binding.seekFontSize.setOnSeekBarChangeListener(
+            object : android.widget.SeekBar.OnSeekBarChangeListener {
+                override fun onProgressChanged(seekBar: android.widget.SeekBar?, value: Int, fromUser: Boolean) {
+                    binding.textFontSizeValue.text = "Velikost: $value"
+                }
+
+                override fun onStartTrackingTouch(seekBar: android.widget.SeekBar?) {}
+
+                override fun onStopTrackingTouch(seekBar: android.widget.SeekBar?) {
+                    seekBar?.let {
+                        lifecycleScope.launch {
+                            repo.setFontSize(it.progress)
+                        }
+                    }
+                }
+            }
+        )
+    }
+}
 ```
