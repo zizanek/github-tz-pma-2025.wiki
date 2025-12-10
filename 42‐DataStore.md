@@ -40,14 +40,43 @@ Takto nám stačí, ve kterékoliv třídě napsat `val dataStore = context.sett
 
 Soubor `UserPreferencesKeys.kt` obsahuje seznam klíčů, které používá DataStore k ukládání hodnot.
 
-Každý klíč představuje jednu položku nastavení – podobně jako proměnná v databázi nebo v SharedPreferences.
+Každý klíč představuje jednu položku nastavení – podobně jako proměnná v databázi nebo v SharedPreferences. Je to místo, **kde definujeme, co všechno chceme ukládat**.
 
+**Ukázka tří smysluplných klíčů**
 
 ```kotlin
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
+
+object UserPreferencesKeys {
+
+    // 1) Zapnutí / vypnutí Dark Mode
+    val DARK_MODE = booleanPreferencesKey("dark_mode")
+
+    // 2) Uložené jméno uživatele
+    val USERNAME = stringPreferencesKey("username")
+
+    // 3) Velikost fontu (např. 14, 16, 18…)
+    val FONT_SIZE = intPreferencesKey("font_size")
+}
+```
+
+Každý klíč:
+- má **datový typ** (Boolean, Int, String, apod.),
+- je **jednoznačně identifikován textovým názvem**,
+- slouží k ukládání do DataStore.
+
+Princip ukládání:
+```
+prefs[UserPreferencesKeys.DARK_MODE] = true
+prefs[UserPreferencesKeys.USERNAME] = "Adam"
+prefs[UserPreferencesKeys.FONT_SIZE] = 18
 ```
 
 
---
+
+---
 ```kotlin
 ```
 
