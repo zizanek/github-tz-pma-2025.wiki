@@ -14,10 +14,14 @@ implementation("androidx.datastore:datastore-core:1.2.0")
 
 
 2) Vytvoříme soubor `DataStoreModule.kt`
+
 Tento soubor obsahuje definici **DataStore** pro celou aplikaci.
 
 Pomocí extension (rozšíření) 
+
 `val Context.settingsDataStore by preferencesDataStore("settings")`
+
+vytvoří jedinou sdílenou instanci Preferences DataStore, kterou lze z libovolné části aplikace používat přes `context.settingsDataStore`.
 
 ```kotlin
 import android.content.Context
