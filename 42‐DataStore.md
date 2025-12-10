@@ -315,3 +315,58 @@ class MainActivity : AppCompatActivity() {
     }
 }
 ```
+Krátké vysvětlení:
+- **Flow → UI**
+  - Flow se odebírá pomocí collectLatest, takže při každé změně v DataStore se UI aktualizuje.
+
+- **UI → DataStore**
+  - Akce v UI (kliknutí, posun, text) se ukládají přes metody v Repository.
+
+- **lifecycleScope**
+  - Zajišťuje, že Flow se odpojí, když Activity zanikne.
+
+Díky tomuto propojení aplikace okamžitě reaguje na změny nastavení bez restartu.
+
+## 7) Doplnění aplikace - **ukázka reálně změny...**
+
+Nyní chceme zajistit přímou návaznost nastavení na UI.
+
+Přidáme do layoutu jeden velký TextView
+- jeho velikost se bude měnit podle `font_size`
+- jeho barva/hodnota se bude měnit podle `dark_mode`
+- uvnitř zobrazíme `username`
+
+```xml
+        <!-- Preview sekce -->
+        <TextView
+            android:id="@+id/textPreview"
+            android:text="Ukázkový text"
+            android:layout_marginTop="32dp"
+            android:textSize="16sp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+```
+
+
+Bez úpravy `MainActivity.kt` to nepůjde...
+
+Do collectLatest bloků doplníme reakci:
+**Reakce na username:**
+```kotlin
+    binding.textPreview.text = value.ifEmpty { "Ukázkový text" }
+```
+
+**Reakce na font size:**
+```kotlin
+binding.textPreview.textSize = value.toFloat()
+```
+
+**Reakce na dark mode:**
+```kotlin
+    binding.textPreview.setTextColor(
+        if (value) android.graphics.Color.WHITE else android.graphics.Color.BLACK
+    )
+    binding.root.setBackgroundColor(
+        if (value) android.graphics.Color.DKGRAY else android.graphics.Color.WHITE
+    )
+```
