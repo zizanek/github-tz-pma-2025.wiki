@@ -221,12 +221,9 @@ Krátké vysvětlení:
 `MainActivity.kt` je místo, kde se propojí **UI aplikace** s daty uloženými v DataStore.
 
 Co se zde děje:
-1) Pozoruje hodnoty z DataStore přes Flow
-  - změna v DataStore = okamžitá změna v UI
-2) Reaguje na akce uživatele
-  - kliknutí, psaní, posouvání
-3) Předává změny do UserPreferencesRepository
-  - aby se správně uložily
+1) Pozoruje hodnoty z DataStore přes Flow: změna v DataStore = okamžitá změna v UI
+2) Reaguje na akce uživatele: kliknutí, psaní, posouvání
+3) Předává změny do UserPreferencesRepository: aby se správně uložily
 
 ```kotlin
 
