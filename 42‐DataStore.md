@@ -1,11 +1,19 @@
-1) Do Gradle souboru vložíme
+1) Do modulového Gradle souboru vložíme
 ```
+buildFeatures {
+        viewBinding = true
+    }
+```
+
+a dále následující `dependencies` a následně provedeme synchronizaci
+
+```
+implementation("androidx.datastore:datastore-preferences:1.2.0")
+    implementation("androidx.datastore:datastore-core:1.2.0")
 ```
 
 
-
-```kotlin
-```
+2) Vytvoříme soubor `DataStoreModule.kt`
 
 ```kotlin
 ```
