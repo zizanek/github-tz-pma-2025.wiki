@@ -1,4 +1,4 @@
-1) Do modulového Gradle souboru vložíme
+## 1) Do modulového Gradle souboru vložíme
 ```
 buildFeatures {
         viewBinding = true
@@ -13,7 +13,7 @@ implementation("androidx.datastore:datastore-core:1.2.0")
 ```
 
 ---
-2) Vytvoříme soubor `DataStoreModule.kt`
+## 2) Vytvoříme soubor `DataStoreModule.kt`
 
 Tento soubor obsahuje definici **DataStore** pro celou aplikaci.
 
@@ -35,15 +35,19 @@ Bez tohoto souboru bychom museli DataStore inicializovat ručně.
 
 Takto nám stačí, ve kterékoliv třídě napsat `val dataStore = context.settingsDataStore `.  
 
-
-
-
 ---
+## 3) Vytvoříme soubor `UserPreferencesKeys.kt`
+
+Soubor `UserPreferencesKeys.kt` obsahuje seznam klíčů, které používá DataStore k ukládání hodnot.
+
+Každý klíč představuje jednu položku nastavení – podobně jako proměnná v databázi nebo v SharedPreferences.
+
 
 ```kotlin
 ```
 
 
+--
 ```kotlin
 ```
 
