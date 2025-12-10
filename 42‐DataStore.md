@@ -74,12 +74,33 @@ prefs[UserPreferencesKeys.USERNAME] = "Adam"
 prefs[UserPreferencesKeys.FONT_SIZE] = 18
 ```
 
+---
+## 4) Soubor `UserPreferencesRepository.kt`
+
+`UserPreferencesRepository.kt` je třída, která má na starosti veškerou komunikaci s DataStore.
+
+UI (Activity nebo ViewModel) s DataStore přímo nepracuje — vše řeší tato třída.
+
+Zajišťuje dvě hlavní věci:
+1) Ukládá hodnoty (edit blok)
+2) Načítá hodnoty jako Flow (map blok)
+
+V naší ukázce obsluhuje tři různé typy hodnot:
+- `dark_mode` → Boolean
+- `username` → String
+- `font_size` → Int
+
+```kotlin
+
+```
+
+Krátké vysvětlení:
+- `edit {}` → ukládání do DataStore
+- `map {}` → převod uložených hodnot na Flow stream
+- `?:` → výchozí hodnota, pokud DataStore ještě nic neobsahuje
+
 
 
 ---
-```kotlin
-```
-
-
 ```kotlin
 ```
