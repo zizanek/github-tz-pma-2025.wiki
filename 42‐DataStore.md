@@ -26,10 +26,17 @@ import androidx.datastore.preferences.preferencesDataStore
 val Context.settingsDataStore by preferencesDataStore("settings")
 ```
 
-Tento kód (řádek)
-- vytvoří DataStore pojmenovaný "settings"
-- zajistí, že existuje pouze **jedna instance** (singleton)
-- automaticky ho připojí ke každému `Contextu` (Activity, Fragment, Application)
+Uvedený kód (řádek)
+- vytvoří DataStore pojmenovaný "settings",
+- zajistí, že existuje pouze **jedna instance** (singleton),
+- automaticky ho připojí ke každému `Contextu` (Activity, Fragment, Application).
+
+Bez tohoto souboru bychom museli DataStore inicializovat ručně.
+
+Takto nám stačí, ve kterékoliv třídě napsat `val dataStore = context.settingsDataStore `.  
+
+
+
 
 ---
 
