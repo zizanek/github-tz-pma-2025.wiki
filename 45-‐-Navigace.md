@@ -14,7 +14,7 @@ buildFeatures {
 ---
 ## Layout `activity_main.xml`
 
-```kotlin
+```xml
 <androidx.drawerlayout.widget.DrawerLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -58,20 +58,90 @@ buildFeatures {
 </androidx.drawerlayout.widget.DrawerLayout>
 ```
 ---
-## `nav_graph.xml`
-
+## Navigační mapa: `nav_graph.xml`
+- Konfigurační soubor pro Navigation Component – oficiální systém od Googlu pro práci s navigací ve fragmentové aplikaci.
+- Slouží jako **mapa navigace**
+  - Obsahuje všechny obrazovky (fragmenty) a možné přechody mezi nimi. 
 Vytvoříme přes:
-- `File` → `New` → `Android Resource File`
+- `Res` → `New` →`Android Resource File`
 - Resource type: `Navigation` 
 
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+    
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.myapp016anavigationdemo.ui.HomeFragment"/>
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.myapp016anavigationdemo.ui.ProfileFragment"/>
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.example.myapp016anavigationdemo.ui.SettingsFragment"/>
+
+    <fragment
+        android:id="@+id/aboutFragment"
+        android:name="com.example.myapp016anavigationdemo.ui.AboutFragment"/>
+
+</navigation>
+```
+---
+## Propojení navigace: `MainActivity.kt`
+
+```kotlin
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.WindowInsetsCompat
+import androidx.navigation.NavController
+import androidx.navigation.fragment.NavHostFragment
+import androidx.navigation.ui.setupActionBarWithNavController
+import androidx.navigation.ui.setupWithNavController
+import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.google.android.material.navigation.NavigationView
+
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var navController: NavController
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+
+        super.onCreate(savedInstanceState)
+
+        setContentView(R.layout.activity_main)
+
+        val navHost = supportFragmentManager
+            .findFragmentById(R.id.nav_host_fragment) as NavHostFragment
+        navController = navHost.navController
+
+        setupActionBarWithNavController(navController)
+
+        findViewById<BottomNavigationView>(R.id.bottomNav)
+            .setupWithNavController(navController)
+
+        findViewById<NavigationView>(R.id.drawerNav)
+            .setupWithNavController(navController)
+    }
+}
+
+```
+
+---
+## Vytvoření fragmentů
+- vytvoříme si package `ui`
+- `New` → `Fragment` → `Fragment (Blank)`
+- název fragmentu: `HomeFragment`
+
 ```kotlin
 
 ```
 
-```kotlin
-
-```
-
-```kotlin
-
-```
+- název fragmentu: `ProfileFragment`
+- název fragmentu: `SettingsFragment`
+- název fragmentu: `AboutFragment`
