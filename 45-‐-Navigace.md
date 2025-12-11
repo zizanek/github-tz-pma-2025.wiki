@@ -119,11 +119,35 @@ Vytvoříme přes:
         android:id="@+id/settingsFragment"
         android:title="Settings"
         android:icon="@android:drawable/ic_menu_preferences"/>
+
+    <item
+        android:id="@+id/aboutFragment"
+        android:title="About"
+        android:icon="@android:drawable/ic_menu_preferences"/>
 </menu>
 ```
 
 **drawer_menu.xml**
 ```xml
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/homeFragment"
+        android:title="Home"/>
+
+    <item
+        android:id="@+id/profileFragment"
+        android:title="Profile"/>
+
+    <item
+        android:id="@+id/settingsFragment"
+        android:title="Settings"/>
+
+    <item
+        android:id="@+id/aboutFragment"
+        android:title="About"/>
+</menu>
 
 ```
 
@@ -139,6 +163,7 @@ import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupActionBarWithNavController
 import androidx.navigation.ui.setupWithNavController
+import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.navigation.NavigationView
 
@@ -156,6 +181,13 @@ class MainActivity : AppCompatActivity() {
             .findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         navController = navHost.navController
 
+        // Najdeme toolbar
+        val toolbar = findViewById<MaterialToolbar>(R.id.toolbar)
+
+        // Nastavíme ho jako ActionBar
+        setSupportActionBar(toolbar)
+
+        // Až teď může NavigationUI pracovat s ActionBarem
         setupActionBarWithNavController(navController)
 
         findViewById<BottomNavigationView>(R.id.bottomNav)
