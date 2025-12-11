@@ -92,6 +92,26 @@ Vytvoříme přes:
 
 </navigation>
 ```
+
+---
+## Vytvoření menu `bottom_menu.xml` a `drawer_menu.xml`
+
+Vytvoříme přes:
+- `Res` → `New` →`Android Resource File`
+- Resource type: `Menu` 
+
+
+**bottom_menu.xml**
+```xml
+
+```
+
+**drawer_menu.xml**
+```xml
+
+```
+
+
 ---
 ## Propojení navigace: `MainActivity.kt`
 
