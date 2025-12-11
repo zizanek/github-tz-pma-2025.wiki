@@ -206,8 +206,21 @@ class MainActivity : AppCompatActivity() {
 - `New` → `Fragment` → `Fragment (Blank)`
 - název fragmentu: `HomeFragment`
 
-```kotlin
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.HomeFragment">
 
+    <!-- TODO: Update blank fragment layout -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:text="HOME FRAGMENT" />
+
+</FrameLayout>
 ```
 
 - název fragmentu: `ProfileFragment`
