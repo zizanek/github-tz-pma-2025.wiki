@@ -123,7 +123,7 @@ Vytvoříme přes:
     <item
         android:id="@+id/aboutFragment"
         android:title="About"
-        android:icon="@android:drawable/ic_menu_preferences"/>
+        android:icon="@android:drawable/ic_menu_agenda""/>
 </menu>
 ```
 
